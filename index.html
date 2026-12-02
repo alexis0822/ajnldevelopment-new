@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+
+<!-- ============ SEO ============ -->
+<title data-i18n="meta.title">Alexis Negrón | Freelance Web Developer for Small Businesses</title>
+<meta name="description" content="SEO-ready websites, e-commerce and web apps for small businesses. Bilingual (English/Spanish), built remotely, and you work directly with the developer. Book a free call." data-i18n-attr="content:meta.desc">
+<link rel="canonical" href="https://www.example.com/">
+
+<!--
+  hreflang NOTE: single-page site that switches language with JS. Crawlers read the English HTML.
+  ?lang=es loads the Spanish version on page load (see INIT in the script).
+  For the strongest bilingual SEO, later split into /en/ and /es/ pages and update these tags.
+-->
+<link rel="alternate" hreflang="en" href="https://www.example.com/">
+<link rel="alternate" hreflang="es" href="https://www.example.com/?lang=es">
+<link rel="alternate" hreflang="x-default" href="https://www.example.com/">
+
+<!-- Open Graph / Twitter -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Alexis Negrón">
+<meta property="og:title" content="Alexis Negrón | Freelance Web Developer">
+<meta property="og:description" content="Websites that turn local searches into paying customers. SEO-ready, bilingual, and built by one developer you can actually talk to.">
+<meta property="og:url" content="https://www.example.com/">
+<meta property="og:image" content="https://www.example.com/og-image.jpg">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- Inline favicon (swap for your own) -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23FF5B2E'/%3E%3Cpath d='M22 42 42 22M26 22h16v16' fill='none' stroke='%23111614' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+<!-- Fonts: Inter Tight (display + body) and JetBrains Mono (labels) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+<!-- ============ STRUCTURED DATA ============ -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://www.example.com/#person",
+      "name": "Alexis Negrón",
+      "jobTitle": "Freelance Web Developer",
+      "url": "https://www.example.com/",
+      "email": "mailto:alexisjnegron@gmail.com",
+      "knowsLanguage": ["en", "es"],
+      "knowsAbout": ["Web development", "Search engine optimization", "E-commerce", "Web accessibility"],
+      "sameAs": [
+        "https://www.instagram.com/ajnldevelopment",
+        "https://github.com/alexis0822"
+      ]
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://www.example.com/#service",
+      "name": "Alexis Negrón, Freelance Web Developer",
+      "url": "https://www.example.com/",
+      "description": "Custom websites, e-commerce, web apps, redesigns and maintenance for small businesses. Bilingual and SEO-ready.",
+      "founder": { "@id": "https://www.example.com/#person" },
+      "areaServed": "Worldwide (remote)",
+      "availableLanguage": ["English", "Spanish"],
+      "priceRange": "From $500 one-time or $100/month",
+      "makesOffer": [
+        {
+          "@type": "Offer",
+          "name": "One-Time Build (starting at)",
+          "priceSpecification": { "@type": "PriceSpecification", "minPrice": "500", "priceCurrency": "USD" },
+          "itemOffered": { "@type": "Service", "name": "Full website build, maintenance not included" }
+        },
+        {
+          "@type": "Offer",
+          "name": "Monthly Plan (starting at)",
+          "priceSpecification": { "@type": "UnitPriceSpecification", "minPrice": "100", "priceCurrency": "USD", "unitText": "MONTH" },
+          "itemOffered": { "@type": "Service", "name": "Full website build plus ongoing maintenance" }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+/* ==========================================================================
+   1. DESIGN TOKENS  (edit these to re-theme the whole site)
+   Inspired by editorial agency sites: huge tight type, warm paper background,
+   one hot accent, flat surfaces, hairlines instead of shadows.
+   ========================================================================== */
+:root {
+  /* Brand */
+  --primary: #0B3B35;          /* deep teal: dark bands, hover states */
+  --on-primary: #FBF9F3;
+  --accent: #FF5B2E;           /* vibrant orange: buttons and highlights */
+  --on-accent: #14100D;        /* text on accent (about 5.7:1) */
+  --accent-big: #D8400F;       /* accent as LARGE text on light (4.3:1) */
+  --accent-text: #B5360E;      /* accent as small text on light (5.6:1) */
+  --accent-soft: #FF9A78;      /* accent as text on dark bands (AA) */
+
+  /* Neutrals (light) */
+  --paper: #FBF9F3;
+  --paper-2: #ECE9E1;          /* gray section background */
+  --card: #FFFFFF;
+  --ink: #111614;
+  --muted: #565E5B;
+  --line: #D9D5CA;
+  --focus: #0B3B35;
+  --header-bg: rgba(251,249,243,.88);
+
+  /* Type */
+  --font: "Inter Tight", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --fs-body: 1.0625rem;
+  --fs-lg: clamp(1.15rem, 1rem + .7vw, 1.5rem);
+  --fs-h3: clamp(1.35rem, 1.1rem + 1vw, 2rem);
+  --fs-h2: clamp(2.6rem, .8rem + 6.4vw, 7rem);
+  --fs-h1: clamp(2.9rem, .6rem + 6.6vw, 7.6rem);
+
+  /* Spacing (4px base) */
+  --s1: .25rem; --s2: .5rem; --s3: .75rem; --s4: 1rem; --s5: 1.5rem;
+  --s6: 2rem; --s7: 3rem; --s8: 4.5rem; --s9: clamp(5rem, 3rem + 7vw, 9.5rem);
+  --gutter: clamp(1rem, .4rem + 2.2vw, 2rem);
+
+  /* Radii: one small radius for UI, pills only for tags */
+  --r: 6px; --r-pill: 999px;
+
+  --header-h: 68px;
+  --ease: cubic-bezier(.22,.72,0,1);
+}
+
+[data-theme="dark"] {
+  --primary: #123F39;
+  --accent-big: #FF7A52;
+  --accent-text: #FF8A63;
+  --paper: #0C1211;
+  --paper-2: #131B19;
+  --card: #18221F;
+  --ink: #F3F0E6;
+  --muted: #A4AEAB;
+  --line: #2A3532;
+  --focus: #FF9A78;
+  --header-bg: rgba(12,18,17,.88);
+}
+
+/* ==========================================================================
+   2. BASE
+   ========================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 8px); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 500 var(--fs-body)/1.55 var(--font); letter-spacing: -.01em; -webkit-font-smoothing: antialiased; transition: background-color .3s, color .3s; overflow-x: hidden; }
+img, svg { max-width: 100%; display: block; }
+h1, h2, h3, h4, p, ul, ol, figure, blockquote, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; text-underline-offset: 4px; }
+button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+button { cursor: pointer; }
+h1, h2, h3 { font-weight: 600; letter-spacing: -.045em; line-height: .95; text-wrap: balance; }
+em { font-style: normal; color: var(--accent-big); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+
+.wrap { width: 100%; max-width: 1680px; margin-inline: auto; padding-inline: var(--gutter); }
+.section { padding-block: var(--s9); position: relative; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.skip { position: absolute; left: var(--s4); top: -100px; z-index: 100; background: var(--accent); color: var(--on-accent); padding: var(--s3) var(--s5); border-radius: var(--r); font-weight: 700; text-decoration: none; }
+.skip:focus { top: var(--s3); }
+.i { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+/* Mono outlined tag (signature element) */
+.tag { display: inline-flex; align-items: center; gap: .5em; font: 500 .75rem/1 var(--mono); text-transform: uppercase; letter-spacing: .02em; padding: .45rem .7rem; border: 1.5px solid currentColor; border-radius: var(--r-pill); white-space: nowrap; }
+.tag.solid { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.mono { font: 500 .8125rem/1.3 var(--mono); text-transform: uppercase; letter-spacing: .02em; }
+
+/* Section heading pattern: tag + giant title + lead */
+.sec-head { display: grid; gap: var(--s5); margin-bottom: var(--s8); justify-items: start; }
+.mega { font-size: var(--fs-h2); max-width: 16ch; }
+.lead { font-size: var(--fs-lg); line-height: 1.3; color: var(--muted); max-width: 40ch; letter-spacing: -.02em; }
+.sec-head.center { justify-items: center; text-align: center; }
+.sec-head.center .mega { max-width: 18ch; }
+
+/* Background modifiers */
+.gray { background: var(--paper-2); }
+.band { background: var(--primary); color: var(--on-primary); --muted: #B9CCC8; --line: rgba(251,249,243,.2); --accent-big: var(--accent-soft); --accent-text: var(--accent-soft); --focus: #FF9A78; --card: rgba(251,249,243,.06); }
+/* Faint vertical grid lines (like a layout grid) */
+.gridlines::before { content: ""; position: absolute; inset: 0 var(--gutter); pointer-events: none; background: linear-gradient(to right, var(--line) 1px, transparent 1px) 0 0 / 25% 100%, linear-gradient(var(--line), var(--line)) right 0 top 0 / 1px 100% no-repeat; opacity: .7; }
+.gridlines > .wrap { position: relative; }
+
+/* ==========================================================================
+   3. BUTTONS
+   ========================================================================== */
+.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .6em; padding: .95rem 1.25rem; border-radius: var(--r); border: 0; font-weight: 600; font-size: 1rem; letter-spacing: -.02em; line-height: 1.1; text-decoration: none; text-align: center; transition: background-color .35s var(--ease), color .35s var(--ease), transform .35s var(--ease); }
+.btn .dot { width: .5em; height: .5em; border-radius: .15em; background: var(--accent); transition: background-color .35s; }
+.btn .i { transition: transform .35s var(--ease); }
+.btn:hover .i-arrow { transform: translate(3px, -3px); }
+.btn-primary { background: var(--accent); color: var(--on-accent); }
+.btn-primary:hover { background: var(--ink); color: var(--paper); }
+.btn-dark { background: var(--ink); color: var(--paper); }
+.btn-dark:hover { background: var(--accent); color: var(--on-accent); }
+.btn-dark:hover .dot { background: var(--on-accent); }
+.btn-soft { background: var(--paper-2); color: var(--ink); padding: .7rem 1rem; font-size: .95rem; }
+.btn-soft:hover { background: var(--accent); color: var(--on-accent); }
+.btn-soft:hover .dot { background: var(--on-accent); }
+.btn-line { box-shadow: inset 0 0 0 1.5px currentColor; background: transparent; }
+.btn-line:hover { background: var(--ink); color: var(--paper); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.band .btn-line:hover { background: var(--on-primary); color: var(--primary); }
+.btn-lg { padding: 1.15rem 1.6rem; font-size: 1.125rem; }
+.btn-block { width: 100%; }
+
+/* ==========================================================================
+   4. HEADER
+   ========================================================================== */
+.header { position: sticky; top: 0; z-index: 60; background: var(--header-bg); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid transparent; transition: border-color .3s; }
+.header.scrolled { border-bottom-color: var(--line); }
+.header-in { height: var(--header-h); display: flex; align-items: center; gap: var(--s3); }
+.brand { display: inline-flex; align-items: center; gap: .6rem; margin-right: auto; text-decoration: none; font-weight: 700; font-size: 1.3rem; letter-spacing: -.05em; }
+.brand .mark { width: 28px; height: 28px; border-radius: 6px; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; transition: transform .5s var(--ease); }
+.brand:hover .mark { transform: rotate(90deg); }
+.nav { display: none; }
+.nav a { position: relative; display: block; padding: .45rem .8rem; border-radius: var(--r-pill); font-size: 1.0625rem; font-weight: 600; letter-spacing: -.02em; text-decoration: none; }
+.nav a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1.5px var(--ink); opacity: 0; transform: scale(.9); transition: opacity .25s, transform .25s var(--ease); }
+.nav a:hover::after, .nav a[aria-current="true"]::after { opacity: 1; transform: none; }
+.tools { display: flex; align-items: center; gap: var(--s2); }
+.lang { display: inline-flex; align-items: center; font: 500 .8125rem/1 var(--mono); }
+.lang button { border: 0; background: none; padding: .55rem .5rem; color: var(--muted); border-radius: 4px; font: inherit; }
+.lang button[aria-pressed="true"] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.lang i { color: var(--line); font-style: normal; }
+.icon-btn { width: 40px; height: 40px; display: inline-grid; place-items: center; border-radius: var(--r); border: 0; background: var(--paper-2); color: var(--ink); transition: background-color .25s; }
+.icon-btn:hover { background: var(--line); }
+.theme-btn .i-moon { display: block; } .theme-btn .i-sun { display: none; }
+[data-theme="dark"] .theme-btn .i-moon { display: none; } [data-theme="dark"] .theme-btn .i-sun { display: block; }
+.menu-btn .i-close { display: none; }
+.menu-btn[aria-expanded="true"] .i-menu { display: none; } .menu-btn[aria-expanded="true"] .i-close { display: block; }
+.header-cta { display: none; }
+
+/* Full-screen mobile menu */
+/* Covers the whole screen (header stays on top so its X button remains visible). */
+.mobile-menu { position: fixed; inset: 0; z-index: 55; background: var(--paper); padding: calc(var(--header-h) + var(--s4)) var(--gutter) max(var(--s5), env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: var(--s5); overflow-y: auto; overscroll-behavior: contain; opacity: 0; visibility: hidden; transform: translateY(-10px); transition: opacity .3s, transform .45s var(--ease), visibility .3s; }
+.mobile-menu.open { opacity: 1; visibility: visible; transform: none; }
+.mm-links { display: flex; flex-direction: column; flex: 1; justify-content: center; border-top: 1px solid var(--line); }
+.mm-links a { display: flex; justify-content: space-between; align-items: baseline; flex: 1 1 auto; min-height: 2.6rem; padding: .35rem 0; border-bottom: 1px solid var(--line); font-size: clamp(1.9rem, min(9vw, 6.4vh), 3.6rem); font-weight: 600; letter-spacing: -.05em; line-height: 1; text-decoration: none; align-items: center; transition: color .25s, padding .35s var(--ease); }
+.mm-links a:hover { color: var(--accent-big); padding-left: .4rem; }
+.mm-links a small { font: 500 .75rem var(--mono); color: var(--muted); letter-spacing: 0; }
+.mm-foot { display: grid; gap: var(--s3); }
+@media (min-width: 560px) and (max-width: 1359px) { .mm-foot { grid-template-columns: 1fr 1fr; } }
+
+@media (max-width: 480px) { .icon-btn { width: 36px; height: 36px; } .brand { font-size: 1.15rem; } }
+@media (max-width: 350px) { .theme-btn { display: none; } }
+
+/* Centered desktop nav; wide breakpoint because Spanish labels are longer */
+@media (min-width: 1360px) {
+  .header-in { display: grid; grid-template-columns: auto 1fr auto; }
+  .nav { display: flex; gap: 2px; justify-self: center; }
+  .nav a { padding: .45rem .7rem; }
+  .tools { justify-self: end; }
+  .header-cta { display: inline-flex; margin-left: var(--s2); }
+  .menu-btn, .mobile-menu { display: none; }
+}
+
+/* ==========================================================================
+   5. HERO
+   ========================================================================== */
+.hero { padding-block: clamp(2.5rem, 1rem + 5vw, 5.5rem) 0; text-align: center; overflow: hidden; }
+.avail { display: inline-flex; align-items: center; gap: .6rem; margin-bottom: var(--s6); }
+.avail::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #1FA971; box-shadow: 0 0 0 0 rgba(31,169,113,.6); animation: ping 2.2s infinite; }
+.hero h1 { font-size: var(--fs-h1); line-height: .93; letter-spacing: -.055em; max-width: 13em; margin-inline: auto; font-weight: 600; }
+/* Tags tucked beside a word, like an annotation */
+.tagset { display: inline-flex; flex-wrap: wrap; gap: 6px; max-width: clamp(120px, 12vw, 200px); vertical-align: top; margin: .35em .15em 0; text-align: left; letter-spacing: 0; }
+.tagset .tag { font-size: clamp(.62rem, .5rem + .35vw, .8rem); padding: .35em .6em; color: var(--ink); }
+@media (max-width: 700px) { .tagset { display: none; } }  /* too cramped inside a phone-width headline */
+/* Inline mini "website" drawn in CSS, sits inside the headline */
+.thumb-i { display: inline-block; width: 1.5em; height: .78em; vertical-align: -.03em; margin-inline: .05em; border-radius: .1em; position: relative; overflow: hidden;
+  background:
+    linear-gradient(var(--accent), var(--accent)) 10% 78% / 24% 11% no-repeat,
+    linear-gradient(var(--on-primary), var(--on-primary)) 10% 30% / 62% 9% no-repeat,
+    linear-gradient(rgba(251,249,243,.55), rgba(251,249,243,.55)) 10% 50% / 44% 7% no-repeat,
+    linear-gradient(rgba(251,249,243,.18), rgba(251,249,243,.18)) 78% 70% / 16% 36% no-repeat,
+    var(--primary); }
+.thumb-i::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 35%, rgba(255,255,255,.4) 50%, transparent 65%); transform: translateX(-120%); animation: shine 4.5s 1.2s infinite; }
+.hero-sub { margin: var(--s7) auto 0; font-size: var(--fs-lg); line-height: 1.25; letter-spacing: -.025em; max-width: 34ch; }
+.hero-sub strong { color: var(--accent-big); font-weight: 600; display: block; }
+.hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s3); margin-top: var(--s6); }
+
+@keyframes ping { 70%, 100% { box-shadow: 0 0 0 10px rgba(31,169,113,0); } }
+@keyframes shine { 0%, 60% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+
+/* ==========================================================================
+   6. TRUST: proof points + tech marquee
+   ========================================================================== */
+.trust { margin-top: var(--s8); border-top: 1px solid var(--line); }
+.proofs { display: grid; grid-template-columns: repeat(2, 1fr); text-align: left; }
+.proof { padding: var(--s5) var(--gutter); border-bottom: 1px solid var(--line); }
+.proof:nth-child(odd) { border-right: 1px solid var(--line); }
+.proof .mono { color: var(--accent-text); display: block; margin-bottom: var(--s3); }
+.proof strong { display: block; font-size: 1.15rem; line-height: 1.1; letter-spacing: -.03em; font-weight: 600; }
+.proof span.d { display: block; color: var(--muted); font-size: .9375rem; line-height: 1.3; margin-top: .25rem; }
+.marquee { display: flex; align-items: center; overflow: hidden; border-bottom: 1px solid var(--line); }
+.marquee .label { flex: none; padding: 0 var(--gutter); border-right: 1px solid var(--line); align-self: stretch; display: flex; align-items: center; background: var(--paper); position: relative; z-index: 1; }
+.marquee-view { overflow: hidden; flex: 1; -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent); }
+.marquee-track { display: flex; width: max-content; animation: scroll 38s linear infinite; }
+.marquee-view:hover .marquee-track { animation-play-state: paused; }
+.marquee-track ul { display: flex; flex: none; }
+.marquee-track li { display: inline-flex; align-items: center; gap: .6rem; padding: 1.1rem 1.6rem; font-size: 1.4rem; font-weight: 600; letter-spacing: -.04em; white-space: nowrap; }
+.marquee-track li b { width: 26px; height: 26px; border-radius: 5px; display: grid; place-items: center; font: 700 .625rem var(--mono); background: var(--ink); color: var(--paper); letter-spacing: 0; }
+.marquee-track li:nth-child(3n+2) b { background: var(--accent); color: var(--on-accent); }
+.marquee-track li:nth-child(3n) b { background: var(--primary); color: var(--on-primary); }
+@keyframes scroll { to { transform: translateX(-50%); } }
+@media (min-width: 900px) {
+  .proofs { grid-template-columns: repeat(4, 1fr); }
+  .proof { border-bottom: 0; border-right: 1px solid var(--line); }
+  .proof:last-child { border-right: 0; }
+  .proofs { border-bottom: 1px solid var(--line); }
+}
+
+/* ==========================================================================
+   7. SERVICES: giant numbered rows
+   ========================================================================== */
+.svc-list { border-top: 1px solid var(--ink); }
+.svc { position: relative; display: grid; gap: var(--s3) var(--s5); padding: var(--s6) var(--s2); border-bottom: 1px solid var(--line); transition: background-color .45s var(--ease), color .45s var(--ease), padding .45s var(--ease); align-items: start; }
+.svc .num { font: 500 .8125rem var(--mono); color: var(--muted); padding-top: .6rem; }
+.svc-t { font-size: clamp(2.3rem, .6rem + 5.4vw, 6rem); letter-spacing: -.055em; line-height: .95; transition: color .45s, transform .55s var(--ease); }
+.svc-body { display: grid; gap: var(--s4); justify-items: start; max-width: 34rem; }
+.svc-body p { color: var(--muted); line-height: 1.35; font-size: 1.125rem; letter-spacing: -.02em; }
+.svc-body .tag { color: var(--accent-text); }
+.svc-link { display: inline-flex; align-items: center; gap: .5rem; font-weight: 600; text-decoration: none; }
+.svc-link::after { content: ""; position: absolute; inset: 0; }  /* whole row is clickable */
+.svc:hover, .svc:focus-within { background: var(--primary); color: var(--on-primary); padding-inline: var(--s5); }
+.svc:hover .svc-t, .svc:focus-within .svc-t { color: var(--accent-soft); transform: translateX(6px); }
+.svc:hover .svc-body p, .svc:focus-within .svc-body p, .svc:hover .num, .svc:focus-within .num { color: #C6D6D3; }
+.svc:hover .tag, .svc:focus-within .tag { color: var(--accent-soft); }
+.svc:hover .svc-link .i, .svc:focus-within .svc-link .i { transform: translate(3px, -3px); }
+.svc-link .i { transition: transform .35s var(--ease); }
+@media (min-width: 900px) {
+  .svc { grid-template-columns: 5rem 1fr minmax(18rem, 30rem); align-items: center; padding-block: var(--s6); }
+  .svc .num { padding-top: 0; }
+}
+
+/* ==========================================================================
+   8. FEATURED WORK
+   ========================================================================== */
+.cases { display: block; }
+.case + .case { margin-top: var(--s5); }
+.case { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); display: grid; overflow: hidden; transition: border-color .4s; }
+.case:hover { border-color: var(--ink); }
+.case-text { padding: var(--s6); display: flex; flex-direction: column; gap: var(--s5); }
+.case-top { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); flex-wrap: wrap; }
+.case-top .mono { color: var(--muted); }
+.case h3 { font-size: clamp(2.2rem, 1rem + 4vw, 4.6rem); letter-spacing: -.055em; }
+.case dl { display: grid; gap: var(--s4); }
+.case dt { font: 500 .75rem var(--mono); text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+.case dd { line-height: 1.35; letter-spacing: -.015em; }
+.case .stat-row { display: flex; flex-wrap: wrap; gap: var(--s3) var(--s7); margin-top: auto; padding-top: var(--s4); }
+.case .stat-row strong { display: block; font-size: clamp(2.4rem, 1.2rem + 3vw, 4rem); letter-spacing: -.055em; line-height: .95; font-weight: 600; color: var(--accent-big); transition: transform .5s var(--ease); }
+.case:hover .stat-row strong { transform: translateY(-4px); }
+.case .stat-row span { display: block; font-size: .9375rem; line-height: 1.2; color: var(--muted); max-width: 14ch; margin-top: 4px; }
+.techs { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.techs li { font: 500 .6875rem var(--mono); text-transform: uppercase; padding: .35rem .6rem; border: 1px solid var(--line); border-radius: var(--r-pill); color: var(--muted); }
+
+/* Visual: stylized browser built from divs */
+.case-visual { order: -1; background: var(--tc, var(--primary)); padding: 0; display: flex; align-items: stretch; justify-content: center; position: relative; overflow: hidden; }
+.screen { width: 100%; background: #111; border-radius: 0; overflow: hidden; transform-origin: 50% 50%; transition: transform .7s var(--ease); }
+.screen.shot { display: block; line-height: 0; }
+.screen.shot img { display: block; width: 100%; height: auto; }
+.case-link { align-self: flex-start; display: inline-flex; align-items: center; gap: .45rem; font: 500 .8125rem var(--mono); text-transform: uppercase; letter-spacing: .04em; }
+.case-link:hover { color: var(--accent-text); }
+.case:hover .screen { transform: translateY(-14px) rotate(-1.2deg) scale(1.03); }
+.s-bar { display: flex; align-items: center; gap: 5px; padding: .6rem .8rem; background: var(--paper-2); border-bottom: 1px solid var(--line); }
+.s-bar i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+.s-bar span { margin-left: .5rem; font: 500 .6875rem var(--mono); color: var(--muted); }
+.s-body { padding: 1rem; display: grid; gap: .9rem; min-height: 280px; align-content: start; }
+.s-nav { display: flex; align-items: center; gap: .5rem; }
+.s-nav b { width: 64px; height: 10px; background: var(--tc, var(--primary)); border-radius: 3px; margin-right: auto; }
+.s-nav u { width: 28px; height: 6px; background: var(--line); border-radius: 3px; }
+.s-nav em { font: 700 .5625rem var(--mono); padding: 3px 7px; border-radius: 3px; background: var(--ink); color: var(--paper); }
+.s-hero { background: var(--paper-2); border-radius: 4px; padding: 1.1rem; display: grid; gap: .5rem; }
+.s-hero i { display: block; height: 11px; width: 80%; background: var(--ink); border-radius: 3px; }
+.s-hero i.l2 { width: 55%; } .s-hero i.l3 { height: 6px; width: 40%; background: var(--line); }
+.s-hero i.btn { width: 84px; height: 24px; margin-top: .4rem; background: var(--accent); border-radius: 4px; }
+.s-tiles { display: grid; grid-template-columns: repeat(var(--cols, 3), 1fr); gap: .5rem; }
+.s-tiles i { display: block; aspect-ratio: 1.5; background: var(--paper-2); border: 1px solid var(--line); border-radius: 4px; position: relative; }
+.s-tiles i::after { content: ""; position: absolute; left: 8px; top: 8px; width: 14px; height: 14px; border-radius: 3px; background: var(--tc, var(--primary)); opacity: .9; }
+.s-tiles.round i::after { border-radius: 50%; width: 22px; height: 22px; }
+.chip { position: absolute; right: 8%; top: 12%; background: var(--paper); color: var(--ink); font: 500 .6875rem var(--mono); text-transform: uppercase; padding: .5rem .75rem; border-radius: var(--r-pill); display: inline-flex; gap: .4rem; align-items: center; transition: transform .6s var(--ease); }
+.chip::before { content: ""; width: 7px; height: 7px; border-radius: 2px; background: var(--accent); }
+.case:hover .chip { transform: translateY(8px) rotate(3deg); }
+
+@media (min-width: 900px) {
+  .case { grid-template-columns: 1.05fr .95fr; align-items: stretch; }
+  .case-text { padding: var(--s7); }
+  .case-visual { order: 0; min-height: 100%; }
+  .screen.shot { position: absolute; inset: 0; height: 100%; display: flex; align-items: center; }
+  .screen.shot img { height: 100%; object-fit: contain; object-position: center; }
+}
+
+/* ==========================================================================
+   10. PROCESS
+   ========================================================================== */
+.steps { display: grid; border-top: 1px solid var(--ink); counter-reset: step; }
+.step { padding: var(--s6) var(--s3) var(--s6) 0; border-bottom: 1px solid var(--line); display: grid; gap: var(--s3); align-content: start; }
+.step::before { counter-increment: step; content: "0" counter(step); font: 500 .8125rem var(--mono); color: var(--accent-text); }
+.step h3 { font-size: clamp(2rem, 1rem + 2.6vw, 3.4rem); letter-spacing: -.05em; }
+.step p { color: var(--muted); max-width: 30ch; line-height: 1.35; }
+@media (min-width: 900px) {
+  .steps { grid-template-columns: repeat(4, 1fr); }
+  .step { border-bottom: 0; border-right: 1px solid var(--line); padding: var(--s6) var(--s5) var(--s7); min-height: 320px; }
+  .step:first-child { padding-left: 0; } .step:last-child { border-right: 0; }
+}
+
+/* ==========================================================================
+   11. PRICING
+   ========================================================================== */
+.plans { display: grid; gap: var(--s4); padding-top: 18px; }
+.plan { position: relative; display: flex; flex-direction: column; gap: var(--s4); padding: var(--s6); border: 1px solid var(--ink); border-radius: var(--r); background: var(--card); transition: transform .5s var(--ease); }
+.plan:hover { transform: translateY(-6px); }
+.plan h3 { font-size: 1.6rem; letter-spacing: -.04em; line-height: 1; }
+.price { display: flex; align-items: baseline; gap: var(--s3); flex-wrap: wrap; }
+.price strong { font-size: clamp(4rem, 2rem + 6vw, 7rem); font-weight: 600; letter-spacing: -.07em; line-height: .85; }
+.price span { color: var(--muted); font-weight: 600; }
+.price .from { flex-basis: 100%; color: var(--accent-text); }
+.plan > p { color: var(--muted); line-height: 1.35; }
+.plan ul { display: grid; margin: var(--s2) 0 var(--s4); }
+.plan li { display: grid; grid-template-columns: 22px 1fr; gap: var(--s2); padding: .7rem 0; border-top: 1px solid var(--line); font-size: 1rem; line-height: 1.3; }
+.plan li .i { margin-top: 2px; color: var(--accent-text); stroke-width: 3; }
+.plan li.no { color: var(--muted); } .plan li.no .i { color: var(--muted); }
+.plan .btn { margin-top: auto; }
+.plan.popular { background: var(--primary); color: var(--on-primary); border-color: var(--primary); --muted: #B9CCC8; --line: rgba(251,249,243,.22); --accent-text: var(--accent-soft); --focus: #FF9A78; }
+.badge { position: absolute; top: -14px; left: var(--s6); }
+
+.included { margin-top: var(--s9); }
+.included > h3 { font-size: clamp(2rem, 1rem + 3vw, 3.6rem); letter-spacing: -.05em; margin-bottom: var(--s6); }
+.inc-list { counter-reset: inc; border-top: 1px solid var(--ink); }
+.inc-list li { counter-increment: inc; display: grid; grid-template-columns: 2.6rem 1fr; gap: var(--s3); padding: var(--s4) 0; border-bottom: 1px solid var(--line); }
+.inc-list li::before { content: counter(inc, decimal-leading-zero); font: 500 .8125rem var(--mono); color: var(--accent-text); padding-top: .3rem; }
+.inc-list strong { display: block; font-size: 1.3rem; letter-spacing: -.035em; line-height: 1.15; font-weight: 600; }
+.inc-list span { display: block; color: var(--muted); line-height: 1.35; margin-top: 3px; }
+@media (min-width: 900px) { .inc-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--s8); } .inc-list li:nth-last-child(2):nth-child(odd) { border-bottom: 1px solid var(--line); } }
+
+.choose { margin-top: var(--s5); display: grid; gap: var(--s4); padding: var(--s6); border-radius: var(--r); background: var(--paper-2); }
+.choose h3 { font-size: 1.8rem; letter-spacing: -.045em; }
+.choose p { color: var(--muted); line-height: 1.4; }
+.choose strong { color: var(--ink); }
+@media (min-width: 900px) { .choose { grid-template-columns: .8fr 1fr 1fr; gap: var(--s7); } }
+
+@media (min-width: 960px) {
+  .plans { grid-template-columns: 1fr 1fr; align-items: stretch; }
+}
+
+/* ==========================================================================
+   12. TESTIMONIALS: carousel
+   ========================================================================== */
+.slides { display: grid; }
+.slide { grid-area: 1 / 1; display: grid; gap: var(--s6); align-content: space-between; }
+.js .slide { opacity: 0; visibility: hidden; transform: translateY(14px); transition: opacity .6s var(--ease), transform .6s var(--ease), visibility .6s; }
+.js .slide.active { opacity: 1; visibility: visible; transform: none; }
+.slide blockquote { font-size: clamp(1.7rem, .8rem + 3.6vw, 4.2rem); letter-spacing: -.05em; line-height: 1.02; font-weight: 600; max-width: 24ch; text-wrap: balance; }
+.who { display: flex; align-items: center; gap: var(--s3); }
+.avatar { width: 48px; height: 48px; border-radius: var(--r); background: var(--accent); color: var(--on-accent); display: grid; place-items: center; font: 700 .875rem var(--mono); }
+.slide:nth-child(2) .avatar { background: var(--primary); color: var(--on-primary); }
+.slide:nth-child(3) .avatar { background: var(--ink); color: var(--paper); }
+.who strong { display: block; font-size: 1.15rem; letter-spacing: -.03em; line-height: 1.1; }
+.who span { color: var(--muted); font-size: .9375rem; }
+.slider-ctl { display: flex; align-items: center; gap: var(--s3); margin-top: var(--s7); }
+.slider-ctl .count { font: 500 .8125rem var(--mono); margin: 0 var(--s3); min-width: 5ch; }
+.slider-ctl .icon-btn { background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
+.slider-ctl .icon-btn:hover { background: var(--ink); color: var(--paper); }
+.slider-ctl .i-arrow-l { transform: rotate(180deg); }
+.js-only { display: none; } .js .js-only { display: flex; }
+
+/* ==========================================================================
+   13. ABOUT
+   ========================================================================== */
+.about-grid { display: grid; gap: var(--s7); }
+.portrait { position: relative; aspect-ratio: 4 / 5; max-width: 520px; width: 100%; border-radius: var(--r); background: var(--primary); overflow: hidden; display: grid; place-items: center; }
+.portrait::before { content: ""; position: absolute; inset: 0; background-image: repeating-linear-gradient(135deg, rgba(251,249,243,.07) 0 2px, transparent 2px 14px); }
+.portrait svg { width: 56%; height: auto; aspect-ratio: 120 / 150; color: var(--accent); position: relative; }
+.portrait .cap { position: absolute; left: var(--s4); bottom: var(--s4); color: var(--on-primary); }
+.portrait .tag { position: absolute; right: var(--s4); top: var(--s4); color: var(--on-primary); }
+.about-copy { display: grid; gap: var(--s5); align-content: start; justify-items: start; }
+.about-copy p { font-size: var(--fs-lg); line-height: 1.3; color: var(--muted); letter-spacing: -.02em; max-width: 36ch; }
+.values { display: grid; width: 100%; border-top: 1px solid var(--ink); counter-reset: v; margin-top: var(--s4); }
+.values li { counter-increment: v; display: grid; grid-template-columns: 2.6rem 1fr; gap: var(--s3); padding: var(--s4) 0; border-bottom: 1px solid var(--line); }
+.values li::before { content: counter(v, decimal-leading-zero); font: 500 .8125rem var(--mono); color: var(--accent-text); padding-top: .35rem; }
+.values strong { display: block; font-size: 1.6rem; letter-spacing: -.045em; line-height: 1.05; font-weight: 600; }
+.values span { color: var(--muted); }
+.skills { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.skills li { font: 500 .75rem var(--mono); text-transform: uppercase; padding: .5rem .8rem; border: 1.5px solid var(--ink); border-radius: var(--r-pill); transition: background-color .3s, color .3s; }
+.skills li:hover { background: var(--ink); color: var(--paper); }
+@media (min-width: 900px) { .about-grid { grid-template-columns: .8fr 1.2fr; gap: var(--s9); align-items: start; } .portrait { position: sticky; top: calc(var(--header-h) + 24px); } }
+
+/* ==========================================================================
+   14. FAQ (animated accordion)
+   ========================================================================== */
+.faq-list { border-top: 1px solid var(--ink); max-width: 1100px; }
+.faq-item { border-bottom: 1px solid var(--line); }
+.faq-item h3 { line-height: 1.1; letter-spacing: -.03em; font-size: inherit; }
+.faq-q { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: var(--s4); padding: var(--s5) 0; background: none; border: 0; text-align: left; font-size: clamp(1.35rem, 1rem + 1.6vw, 2.2rem); font-weight: 600; letter-spacing: -.045em; line-height: 1.05; transition: color .3s; }
+.faq-q:hover { color: var(--accent-big); }
+.faq-q .i { width: 1.6rem; height: 1.6rem; padding: 4px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px currentColor; transition: transform .45s var(--ease), background-color .3s, color .3s; }
+.faq-item.open .faq-q .i { transform: rotate(135deg); background: var(--accent); color: var(--on-accent); box-shadow: none; }
+.faq-a { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .5s var(--ease), visibility .5s; }
+.faq-item.open .faq-a { grid-template-rows: 1fr; visibility: visible; }
+.faq-a > div { overflow: hidden; }
+.faq-a p { padding: 0 0 var(--s5); color: var(--muted); font-size: 1.2rem; line-height: 1.35; max-width: 52ch; letter-spacing: -.02em; }
+
+/* ==========================================================================
+   15. CONTACT (band)
+   ========================================================================== */
+.contact-grid { display: grid; gap: var(--s8); align-items: start; }
+.contact-copy { display: grid; gap: var(--s6); justify-items: start; }
+.contact-copy .mega { max-width: 12ch; }
+.email-big { display: grid; gap: var(--s2); }
+.email-big span { color: var(--muted); }
+.email-big a { font-size: clamp(1.5rem, 1rem + 2vw, 2.4rem); font-weight: 600; letter-spacing: -.045em; text-decoration: none; border-bottom: 2px solid var(--accent-soft); width: fit-content; transition: color .3s; }
+.email-big a:hover { color: var(--accent-soft); }
+
+.form { background: var(--paper); color: var(--ink); --muted: #565E5B; --line: #D9D5CA; --focus: #0B3B35; --accent-text: #B5360E; border-radius: var(--r); padding: var(--s6); display: grid; gap: var(--s5); }
+[data-theme="dark"] .form { --paper: #F3F0E6; --ink: #111614; --muted: #565E5B; --line: #CFCABD; --paper-2: #E6E2D6; }
+.form h3 { font-size: clamp(1.8rem, 1.2rem + 1.6vw, 2.6rem); letter-spacing: -.05em; }
+.row { display: grid; gap: var(--s5); }
+.field label { display: block; font: 500 .75rem var(--mono); text-transform: uppercase; margin-bottom: var(--s2); }
+.field label .req { color: var(--accent-text); }
+.field input, .field select, .field textarea { width: 100%; padding: .85rem 1rem; border: 1.5px solid var(--line); background: #fff; color: #111614; border-radius: var(--r); font-size: 1.0625rem; transition: border-color .2s, box-shadow .2s; }
+.field textarea { min-height: 140px; resize: vertical; }
+.field input:hover, .field select:hover, .field textarea:hover { border-color: var(--muted); }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: #0B3B35; box-shadow: 0 0 0 4px rgba(11,59,53,.2); }
+.field [aria-invalid="true"] { border-color: #C22A2A; }
+.err { color: #B01E1E; font-size: .8125rem; font-weight: 600; margin-top: 6px; }
+.hp { position: absolute; left: -9999px; }
+.form-note { font-size: .875rem; color: var(--muted); }
+.form-status { padding: var(--s4); border-radius: var(--r); background: #DDF3E8; color: #0B3B2A; border: 1px solid #1FA971; font-weight: 600; }
+.form-status[hidden] { display: none; }
+@media (min-width: 560px) { .row.two { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1000px) { .contact-grid { grid-template-columns: 1fr 1fr; gap: var(--s9); } .form { padding: var(--s7); } }
+
+/* ==========================================================================
+   16. FOOTER
+   ========================================================================== */
+.footer { padding-block: var(--s8) var(--s6); }
+.foot-grid { display: grid; gap: var(--s7); padding-bottom: var(--s8); }
+.foot-col h2 { margin-bottom: var(--s5); font-size: 1rem; line-height: 1; letter-spacing: 0; }
+.foot-col ul { display: grid; gap: .1rem; }
+.foot-col a { font-size: clamp(1.6rem, 1rem + 1.6vw, 2.2rem); font-weight: 600; letter-spacing: -.045em; line-height: 1.15; text-decoration: none; transition: color .25s; }
+.foot-col a:hover { color: var(--accent-big); }
+@media (min-width: 800px) { .foot-grid { grid-template-columns: 1fr 1fr; } }
+
+/* ==========================================================================
+   17. MOTION: scroll reveal (only when JS is present)
+   ========================================================================== */
+.js .reveal { opacity: 0; transform: translateY(26px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: var(--d, 0s); }
+.js .reveal.in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .reveal { opacity: 1; transform: none; }
+  .marquee-track { flex-wrap: wrap; width: auto; }
+  .marquee-track ul[aria-hidden="true"] { display: none; }
+  .case { position: relative !important; top: 0 !important; }
+}
+</style>
+</head>
+
+<body id="top">
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+<!-- SVG icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></symbol>
+    <symbol id="i-person" viewBox="0 0 120 150"><g fill="currentColor" stroke="none"><circle cx="60" cy="52" r="26"/><path d="M8 150c0-34 23-56 52-56s52 22 52 56z"/></g></symbol>
+  </defs>
+</svg>
+
+<!-- ============================ HEADER ============================ -->
+<header class="header">
+  <div class="wrap header-in">
+    <a class="brand" href="#top" aria-label="Alexis Negrón, home">
+      <span class="mark" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span>
+      <span>Alexis Negrón</span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#about" data-i18n="nav.about">About</a>
+      <a href="#work" data-i18n="nav.work">Work</a>
+      <a href="#services" data-i18n="nav.services">Services</a>
+      <a href="#process" data-i18n="nav.process">Process</a>
+      <a href="#faq" data-i18n="nav.faq">FAQ</a>
+      <a href="#pricing" data-i18n="nav.pricing">Pricing</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+    </nav>
+
+    <div class="tools">
+      <div class="lang" role="group" aria-label="Language" data-i18n-attr="aria-label:lang.label">
+        <button type="button" data-lang="en" lang="en" aria-pressed="true" aria-label="English">EN</button><i aria-hidden="true">/</i><button type="button" data-lang="es" lang="es" aria-pressed="false" aria-label="Español">ES</button>
+      </div>
+      <button class="icon-btn theme-btn" type="button" id="themeBtn" aria-label="Switch to dark mode">
+        <svg class="i i-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        <svg class="i i-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+      </button>
+      <a class="btn btn-soft header-cta" href="#contact"><span data-i18n="cta.book">Book a Free Call</span><i class="dot" aria-hidden="true"></i></a>
+      <button class="icon-btn menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu" data-i18n-attr="aria-label:menu.open">
+        <svg class="i i-menu" aria-hidden="true"><use href="#i-menu"/></svg>
+        <svg class="i i-close" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Full-screen mobile menu. Lives OUTSIDE the header on purpose: the header uses backdrop-filter,
+     which would otherwise trap a fixed-position child inside the 68px header and cut the menu off. -->
+<div class="mobile-menu" id="mobileMenu">
+  <nav class="mm-links" aria-label="Menu" data-i18n-attr="aria-label:menu.label">
+    <a href="#about"><span data-i18n="nav.about">About</span><small>01</small></a>
+    <a href="#work"><span data-i18n="nav.work">Work</span><small>02</small></a>
+    <a href="#services"><span data-i18n="nav.services">Services</span><small>03</small></a>
+    <a href="#process"><span data-i18n="nav.process">Process</span><small>04</small></a>
+    <a href="#faq"><span data-i18n="nav.faq">FAQ</span><small>05</small></a>
+    <a href="#pricing"><span data-i18n="nav.pricing">Pricing</span><small>06</small></a>
+    <a href="#contact"><span data-i18n="nav.contact">Contact</span><small>07</small></a>
+  </nav>
+  <div class="mm-foot">
+    <a class="btn btn-primary btn-lg btn-block" href="#contact"><span data-i18n="cta.book">Book a Free Call</span><svg class="i i-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <button class="btn btn-line btn-block" type="button" id="menuClose"><span data-i18n="menu.close">Close menu</span><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+</div>
+
+<main id="main">
+
+<!-- ============================ HERO ============================ -->
+<section class="hero">
+  <div class="wrap">
+    <p class="avail tag reveal" data-i18n="hero.avail">Open for new projects · Remote</p>
+    <h1 id="hero-title" class="reveal" style="--d:.05s" data-i18n-html="hero.h1">Websites that turn <span class="tagset" aria-hidden="true"><span class="tag">SEO-ready</span><span class="tag">Bilingual</span><span class="tag">Remote</span></span> local searches <span class="thumb-i" aria-hidden="true"></span> into <em>paying customers.</em></h1>
+    <p class="hero-sub reveal" style="--d:.12s"><span data-i18n="hero.sub">SEO-ready sites for small businesses, built by one developer you work with directly.</span> <strong data-i18n="hero.sub2">Free 20-minute call. No pressure, no jargon.</strong></p>
+    <div class="hero-actions reveal" style="--d:.18s">
+      <a class="btn btn-primary btn-lg" href="#contact"><span data-i18n="cta.book">Book a Free Call</span><svg class="i i-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-line btn-lg" href="#about"><span data-i18n="hero.about">Learn More About Me</span><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></a>
+    </div>
+  </div>
+
+  <!-- TRUST BAR: proof points + tech stack marquee -->
+  <div class="trust" aria-label="Why clients trust me" data-i18n-attr="aria-label:trust.label">
+    <ul class="proofs">
+      <li class="proof"><span class="mono">01</span><strong data-i18n="trust.1.t">SEO-ready on launch</strong><span class="d" data-i18n="trust.1.d">Findable on Google from day one</span></li>
+      <li class="proof"><span class="mono">02</span><strong data-i18n="trust.2.t">Direct communication</strong><span class="d" data-i18n="trust.2.d">You talk to the developer</span></li>
+      <li class="proof"><span class="mono">03</span><strong data-i18n="trust.3.t">Bilingual sites</strong><span class="d" data-i18n="trust.3.d">English and Spanish, built in</span></li>
+      <li class="proof"><span class="mono">04</span><strong data-i18n="trust.4.t">Remote</strong><span class="d" data-i18n="trust.4.d">Working with clients anywhere</span></li>
+    </ul>
+    <!-- Tech "icons" are monograms to stay lightweight; swap for official SVGs if you like. Duplicated by JS for a seamless loop. -->
+    <div class="marquee">
+      <p class="label mono" data-i18n="trust.stack">Built with</p>
+      <div class="marquee-view">
+        <div class="marquee-track" id="marqueeTrack">
+          <ul>
+            <li><b aria-hidden="true">H5</b>HTML5</li><li><b aria-hidden="true">C3</b>CSS3</li><li><b aria-hidden="true">JS</b>JavaScript</li><li><b aria-hidden="true">Re</b>React</li><li><b aria-hidden="true">No</b>Node.js</li><li><b aria-hidden="true">Sh</b>Shopify</li><li><b aria-hidden="true">Wp</b>WordPress</li><li><b aria-hidden="true">St</b>Stripe</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ ABOUT ============================ -->
+<section class="section" id="about" aria-labelledby="about-title">
+  <div class="wrap about-grid">
+    <div class="portrait reveal" role="img" aria-label="Photo placeholder for Alexis Negrón" data-i18n-attr="aria-label:about.photo">
+      <!-- Replace this block with <img src="alexis.jpg" alt="Portrait of Alexis Negrón" width="520" height="650"> -->
+      <svg class="i" aria-hidden="true" style="stroke:none"><use href="#i-person"/></svg>
+      <span class="tag" aria-hidden="true">AN</span>
+      <span class="cap mono" aria-hidden="true" data-i18n="about.photoCap">Your photo here</span>
+    </div>
+    <div class="about-copy reveal" style="--d:.08s">
+      <span class="tag" data-i18n="about.eyebrow">About</span>
+      <h2 class="mega" id="about-title" data-i18n-html="about.h2">Hi, I'm Alexis. <em>Nice to meet you.</em></h2>
+      <p data-i18n="about.p1">I'm a freelance web developer who believes a small business deserves the same quality online as a big one. Too many owners tell me agencies felt expensive and distant, and they never knew who they were talking to.</p>
+      <p data-i18n="about.p2">So I do it differently: one person, start to finish. I'm bilingual, I write in plain language, and I build sites that are fast, easy to find, and easy to use.</p>
+      <ul class="values">
+        <li><div><strong data-i18n="val.1.t">Plain talk</strong><span data-i18n="val.1.d">Clear answers and honest prices. No tech-speak.</span></div></li>
+        <li><div><strong data-i18n="val.2.t">Built to last</strong><span data-i18n="val.2.d">Clean, fast code you will not have to rebuild in two years.</span></div></li>
+        <li><div><strong data-i18n="val.3.t">Your success first</strong><span data-i18n="val.3.d">A good site is one that brings you customers.</span></div></li>
+      </ul>
+      <ul class="skills" aria-label="Skills" data-i18n-attr="aria-label:about.skills">
+        <li>HTML &amp; CSS</li><li>JavaScript</li><li>React</li><li>Node.js</li><li>SEO</li><li>WCAG</li><li>E-commerce</li><li data-i18n="skill.bi">Bilingual EN/ES</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ FEATURED WORK ============================ -->
+<section class="section gray" id="work" aria-labelledby="work-title">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag" data-i18n="work.eyebrow">Featured work</span>
+      <h2 class="mega" id="work-title" data-i18n="work.h2">Featured projects</h2>
+      <p class="lead" data-i18n="work.intro">Pretty is nice. What matters is who called, who booked, who bought.</p>
+    </div>
+
+    <div class="cases">
+      <article class="case reveal" style="--i:0">
+        <div class="case-text">
+          <div class="case-top"><span class="tag" data-i18n="case.1.kind">Mobile detailing · West Puerto Rico</span><span class="mono">(01)</span></div>
+          <h3 data-i18n="case.1.t">E.G.S.O. Auto Wash &amp; Detailing</h3>
+          <dl>
+            <div><dt data-i18n="case.problem">Problem</dt><dd data-i18n="case.1.p">A mobile detailer in western Puerto Rico needed a site as sharp as the work, and a way to quote from a phone.</dd></div>
+            <div><dt data-i18n="case.solution">Solution</dt><dd data-i18n="case.1.s">A Spanish site with services, offers, a photo gallery, reviews, and a quote that opens WhatsApp with the vehicle, service, and town already written.</dd></div>
+            <div><dt data-i18n="case.result">Result</dt><dd data-i18n="case.1.r">A customer sees the work and starts a quote in one tap, without filling out a long form.</dd></div>
+          </dl>
+          <div class="stat-row"><div><strong data-i18n="case.1.v1">1 tap</strong><span data-i18n="case.1.n1">to a WhatsApp quote</span></div><div><strong>ES</strong><span data-i18n="case.1.n2">Spanish site</span></div></div>
+          <ul class="techs" aria-label="Technologies used" data-i18n-attr="aria-label:case.tech"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>WhatsApp</li></ul>
+          <a class="case-link" href="https://egsoauto.com" target="_blank" rel="noopener"><span data-i18n="case.visit">Visit the site</span><svg class="i i-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="case-visual" style="--tc:#121212">
+          <span class="chip" data-i18n="case.1.chip">egsoauto.com</span>
+          <a class="screen shot" href="https://egsoauto.com" target="_blank" rel="noopener" aria-label="E.G.S.O. Auto Wash and Detailing, opens in a new tab" data-i18n-attr="aria-label:case.1.link">
+            <img src="images/egso.jpg" alt="">
+          </a>
+        </div>
+      </article>
+
+      <article class="case reveal" style="--i:1">
+        <div class="case-text">
+          <div class="case-top"><span class="tag" data-i18n="case.2.kind">Athletic training · Puerto Rico</span><span class="mono">(02)</span></div>
+          <h3 data-i18n="case.2.t">Healthy Body Rehab</h3>
+          <dl>
+            <div><dt data-i18n="case.problem">Problem</dt><dd data-i18n="case.2.p">Etienne Avende needed a site that explained 1:1 training and recovery, and made booking the obvious next step.</dd></div>
+            <div><dt data-i18n="case.solution">Solution</dt><dd data-i18n="case.2.s">An English site with six services, an about section, an FAQ, and a Book a Session button on every page.</dd></div>
+            <div><dt data-i18n="case.result">Result</dt><dd data-i18n="case.2.r">Athletes can see what a session includes and request one without digging through the site.</dd></div>
+          </dl>
+          <div class="stat-row"><div><strong>6</strong><span data-i18n="case.2.n1">services on the site</span></div><div><strong>1:1</strong><span data-i18n="case.2.n2">sessions, bookable online</span></div></div>
+          <ul class="techs" aria-label="Technologies used" data-i18n-attr="aria-label:case.tech"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+          <a class="case-link" href="https://healthybodyrehab.com" target="_blank" rel="noopener"><span data-i18n="case.visit">Visit the site</span><svg class="i i-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="case-visual" style="--tc:#101418">
+          <span class="chip" data-i18n="case.2.chip">healthybodyrehab.com</span>
+          <a class="screen shot" href="https://healthybodyrehab.com" target="_blank" rel="noopener" aria-label="Healthy Body Rehab, opens in a new tab" data-i18n-attr="aria-label:case.2.link">
+            <img src="images/healthy-body.jpg" alt="">
+          </a>
+        </div>
+      </article>
+
+      <article class="case reveal" style="--i:2">
+        <div class="case-text">
+          <div class="case-top"><span class="tag" data-i18n="case.3.kind">Restaurant · San Juan</span><span class="mono">(03)</span></div>
+          <h3 data-i18n="case.3.t">Patio Olivas</h3>
+          <dl>
+            <div><dt data-i18n="case.problem">Problem</dt><dd data-i18n="case.3.p">A tapas bar in San Juan needed guests to see the menu, find the patio, and order for pickup without calling.</dd></div>
+            <div><dt data-i18n="case.solution">Solution</dt><dd data-i18n="case.3.s">A Spanish site with the story, the full menu, hours, a map to 603 Av. Julio Andino, and a pickup order page that takes ATH Móvil.</dd></div>
+            <div><dt data-i18n="case.result">Result</dt><dd data-i18n="case.3.r">Guests browse the menu and place a pickup order from their phone.</dd></div>
+          </dl>
+          <div class="stat-row"><div><strong data-i18n="case.3.v1">Menu</strong><span data-i18n="case.3.n1">tapas, drinks, and wine</span></div><div><strong data-i18n="case.3.v2">Pickup</strong><span data-i18n="case.3.n2">order from the patio</span></div></div>
+          <ul class="techs" aria-label="Technologies used" data-i18n-attr="aria-label:case.tech"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+          <a class="case-link" href="https://alexis0822.github.io/patio_olivas/" target="_blank" rel="noopener"><span data-i18n="case.visit">Visit the site</span><svg class="i i-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="case-visual" style="--tc:#2A261C">
+          <span class="chip" data-i18n="case.3.chip">Patio Olivas</span>
+          <a class="screen shot center" href="https://alexis0822.github.io/patio_olivas/" target="_blank" rel="noopener" aria-label="Patio Olivas, opens in a new tab" data-i18n-attr="aria-label:case.3.link">
+            <img src="images/patio-olivas.jpg" alt="">
+          </a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================ SERVICES ============================ -->
+<section class="section gridlines" id="services" aria-labelledby="services-title">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag" data-i18n="services.eyebrow">Services</span>
+      <h2 class="mega" id="services-title" data-i18n-html="services.h2">Everything you need to <em>look sharp</em> online</h2>
+      <p class="lead" data-i18n="services.intro">Pick one service or combine them. Every project starts with your goals, not a template.</p>
+    </div>
+    <ol class="svc-list">
+      <li class="svc reveal">
+        <span class="num">(01)</span>
+        <h3 class="svc-t" data-i18n="svc.1.t">Custom Websites</h3>
+        <div class="svc-body">
+          <p data-i18n="svc.1.d">A site designed around your business, not a template. Customers find you, trust you, and know exactly how to reach you.</p>
+          <span class="tag" data-i18n="svc.1.o">More calls and inquiries</span>
+          <a class="svc-link" href="#contact"><span data-i18n="svc.link">Start this project</span><svg class="i i-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </li>
+      <li class="svc reveal">
+        <span class="num">(02)</span>
+        <h3 class="svc-t" data-i18n="svc.2.t">E-commerce</h3>
+        <div class="svc-body">
+          <p data-i18n="svc.2.d">An online store that is easy to manage and easy to buy from. Smooth checkout means fewer abandoned carts and more orders.</p>
+          <span class="tag" data-i18n="svc.2.o">More orders, 24/7</span>
+          <a class="svc-link" href="#contact"><span data-i18n="svc.link">Start this project</span><svg class="i i-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </li>
+      <li class="svc reveal">
+        <span class="num">(03)</span>
+        <h3 class="svc-t" data-i18n="svc.3.t">Web Apps</h3>
+        <div class="svc-body">
+          <p data-i18n="svc.3.d">Turn a manual process into a simple tool: booking systems, client portals, dashboards. Get hours of your week back.</p>
+          <span class="tag" data-i18n="svc.3.o">Less busywork</span>
+          <a class="svc-link" href="#contact"><span data-i18n="svc.link">Start this project</span><svg class="i i-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </li>
+      <li class="svc reveal">
+        <span class="num">(04)</span>
+        <h3 class="svc-t" data-i18n="svc.4.t">Redesigns</h3>
+        <div class="svc-body">
+          <p data-i18n="svc.4.d">Keep your brand, lose the clutter. A faster, clearer site that finally earns the visits it already gets.</p>
+          <span class="tag" data-i18n="svc.4.o">A better first impression</span>
+          <a class="svc-link" href="#contact"><span data-i18n="svc.link">Start this project</span><svg class="i i-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </li>
+      <li class="svc reveal">
+        <span class="num">(05)</span>
+        <h3 class="svc-t" data-i18n="svc.5.t">Maintenance</h3>
+        <div class="svc-body">
+          <p data-i18n="svc.5.d">Updates, fixes, and support handled for you, so your site stays secure and current while you run your business.</p>
+          <span class="tag" data-i18n="svc.5.o">Peace of mind</span>
+          <a class="svc-link" href="#contact"><span data-i18n="svc.link">Start this project</span><svg class="i i-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================ PROCESS ============================ -->
+<section class="section gridlines" id="process" aria-labelledby="process-title">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag" data-i18n="process.eyebrow">Process</span>
+      <h2 class="mega" id="process-title" data-i18n-html="process.h2">Four simple steps, <em>no surprises</em></h2>
+      <p class="lead" data-i18n="process.intro">You always know what is happening and what comes next.</p>
+    </div>
+    <ol class="steps">
+      <li class="step reveal"><h3 data-i18n="step.1.t">Discover</h3><p data-i18n="step.1.d">We talk about your business, customers, and goals on a free call. You leave with a clear scope and price.</p></li>
+      <li class="step reveal" style="--d:.07s"><h3 data-i18n="step.2.t">Design</h3><p data-i18n="step.2.d">I plan the structure and visual style. You review and give feedback before any code is written.</p></li>
+      <li class="step reveal" style="--d:.14s"><h3 data-i18n="step.3.t">Build</h3><p data-i18n="step.3.d">I build your site bilingual and mobile-first, with SEO and accessibility included from the start.</p></li>
+      <li class="step reveal" style="--d:.21s"><h3 data-i18n="step.4.t">Launch and Support</h3><p data-i18n="step.4.d">We go live together. I test everything, set up analytics, and stay close for questions.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================ FAQ ============================ -->
+<section class="section" id="faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag" data-i18n="faq.eyebrow">FAQ</span>
+      <h2 class="mega" id="faq-title" data-i18n="faq.h2">Questions, answered</h2>
+    </div>
+    <div class="faq-list reveal" id="faqList">
+      <div class="faq-item">
+        <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="fa1" id="fq1"><span data-i18n="faq.1.q">How long does a website take?</span><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+        <div class="faq-a" id="fa1" role="region" aria-labelledby="fq1"><div><p data-i18n="faq.1.a">Most sites launch in 3 to 5 weeks, depending on size and how quickly we gather your content. Larger e-commerce and web app projects take longer, and I will give you a clear timeline on our call.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="fa2" id="fq2"><span data-i18n="faq.2.q">What's included in each plan?</span><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+        <div class="faq-a" id="fa2" role="region" aria-labelledby="fq2"><div><p data-i18n="faq.2.a">Both plans include the full build described in the pricing section. The Monthly Plan adds ongoing maintenance: updates, fixes, and support. That is the only difference.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="fa3" id="fq3"><span data-i18n="faq.3.q">How many revisions do I get?</span><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+        <div class="faq-a" id="fa3" role="region" aria-labelledby="fq3"><div><p data-i18n="faq.3.a">Two full rounds of revisions during design, plus a final polish round during the build. After launch, small changes are covered on the Monthly Plan.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="fa4" id="fq4"><span data-i18n="faq.4.q">What about hosting?</span><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+        <div class="faq-a" id="fa4" role="region" aria-labelledby="fq4"><div><p data-i18n="faq.4.a">I recommend and set up reliable hosting for you. Hosting and your domain are billed directly by the provider at cost, with no markup, and registered in your name.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="fa5" id="fq5"><span data-i18n="faq.5.q">Do I own my website?</span><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+        <div class="faq-a" id="fa5" role="region" aria-labelledby="fq5"><div><p data-i18n="faq.5.a">Yes. Once your project is paid, the site, design, and content are yours. You get your files, and your accounts stay in your name.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ PRICING ============================ -->
+<section class="section" id="pricing" aria-labelledby="pricing-title">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag" data-i18n="pricing.eyebrow">Pricing</span>
+      <h2 class="mega" id="pricing-title" data-i18n-html="pricing.h2">Simple pricing. <em>Same full build.</em></h2>
+      <p class="lead" data-i18n="pricing.intro">Both plans include everything listed below. The only difference is maintenance.</p>
+    </div>
+
+    <div class="plans">
+      <article class="plan reveal">
+        <h3 data-i18n="plan.1.t">One-Time Build</h3>
+        <div class="price"><span class="mono from" data-i18n="plan.from">Starting at</span><strong>$500</strong><span data-i18n="plan.1.unit">one time</span></div>
+        <p data-i18n="plan.1.d">The complete website, delivered once. Ideal if you are happy to manage updates yourself.</p>
+        <ul>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="plan.full">The full website build</span></li>
+          <li class="no"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg><span data-i18n="plan.1.nomaint">Maintenance not included</span></li>
+        </ul>
+        <a class="btn btn-line" href="#contact"><span data-i18n="cta.book">Book a Free Call</span></a>
+      </article>
+
+      <article class="plan popular reveal" style="--d:.07s">
+        <span class="tag solid badge" data-i18n="plan.popular">Most Popular</span>
+        <h3 data-i18n="plan.2.t">Monthly Plan</h3>
+        <div class="price"><span class="mono from" data-i18n="plan.from">Starting at</span><strong>$100</strong><span data-i18n="plan.2.unit">/ month</span></div>
+        <p data-i18n="plan.2.d">The complete website plus ongoing maintenance, so you never have to think about it.</p>
+        <ul>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="plan.full">The full website build</span></li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="plan.2.maint">Ongoing maintenance: updates, fixes, and support</span></li>
+        </ul>
+        <a class="btn btn-primary" href="#contact"><span data-i18n="cta.book">Book a Free Call</span><svg class="i i-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </article>
+    </div>
+
+
+    <div class="included reveal">
+      <h3 data-i18n="inc.h">What's included in both plans</h3>
+      <ul class="inc-list">
+        <li><div><strong data-i18n="inc.1.t">Responsive design and development</strong><span data-i18n="inc.1.d">Looks and works right on phone, tablet, and desktop.</span></div></li>
+        <li><div><strong data-i18n="inc.2.t">Bilingual site</strong><span data-i18n="inc.2.d">Spanish and English with a language selector.</span></div></li>
+        <li><div><strong data-i18n="inc.3.t">A page for each service or program</strong><span data-i18n="inc.3.d">Individual pages for everything you offer.</span></div></li>
+        <li><div><strong data-i18n="inc.4.t">Information pages</strong><span data-i18n="inc.4.d">Admissions, Financial Aid, Veterans and Military Services, Accessibility Services, and more.</span></div></li>
+        <li><div><strong data-i18n="inc.5.t">Application or contact form</strong><span data-i18n="inc.5.d">With an email notification sent to your team.</span></div></li>
+        <li><div><strong data-i18n="inc.6.t">Document and resource center</strong><span data-i18n="inc.6.d">One home for all your published documents.</span></div></li>
+        <li><div><strong data-i18n="inc.7.t">Accessibility</strong><span data-i18n="inc.7.d">Proper contrast, image alt text, keyboard navigation, and mobile zoom support.</span></div></li>
+        <li><div><strong data-i18n="inc.8.t">Basic local SEO</strong><span data-i18n="inc.8.d">Titles, metadata, basic structured data, and Google Business Profile setup guidance.</span></div></li>
+        <li><div><strong data-i18n="inc.9.t">Integrations and content</strong><span data-i18n="inc.9.d">Facebook and Instagram links, a photo gallery and testimonials space, and migration of your existing content and PDFs.</span></div></li>
+      </ul>
+    </div>
+
+    <aside class="choose reveal" aria-labelledby="choose-title">
+      <h3 id="choose-title" data-i18n="choose.h">Not sure which to pick?</h3>
+      <p data-i18n-html="choose.1"><strong>Choose One-Time</strong> if you are comfortable making small edits yourself, or have someone on your team who can.</p>
+      <p data-i18n-html="choose.2"><strong>Choose Monthly</strong> if you would rather not think about your website. I keep it updated, fixed, and supported.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- ============================ TESTIMONIALS (PLACEHOLDER quotes) ============================ -->
+<section class="section gray" id="testimonials" aria-labelledby="testi-title">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag" data-i18n="testi.eyebrow">Kind words</span>
+      <h2 class="mega" id="testi-title" data-i18n="testi.h2">What clients say</h2>
+    </div>
+    <div class="reveal" id="slider" role="group" aria-roledescription="carousel" aria-label="Testimonials">
+      <div class="slides" id="slides" aria-live="off">
+        <figure class="slide active" role="group" aria-roledescription="slide">
+          <blockquote data-i18n="q.1.q">"Alexis explained everything in plain English and had our site live faster than I expected. We got our first quote request the same week."</blockquote>
+          <figcaption class="who"><span class="avatar" aria-hidden="true">MS</span><div><strong>Maria Santos</strong><span data-i18n="q.1.r">Owner, Santos Cleaning Co.</span></div></figcaption>
+        </figure>
+        <figure class="slide" role="group" aria-roledescription="slide">
+          <blockquote data-i18n="q.2.q">"Having a Spanish and English site changed everything for our families. And I always knew who to call. Alexis answered every time."</blockquote>
+          <figcaption class="who"><span class="avatar" aria-hidden="true">DR</span><div><strong>Daniel Rivera</strong><span data-i18n="q.2.r">Admissions Director, Community Trade School</span></div></figcaption>
+        </figure>
+        <figure class="slide" role="group" aria-roledescription="slide">
+          <blockquote data-i18n="q.3.q">"I stopped worrying about my website. Updates happen, things get fixed, and my online orders keep growing."</blockquote>
+          <figcaption class="who"><span class="avatar" aria-hidden="true">PP</span><div><strong>Priya Patel</strong><span data-i18n="q.3.r">Founder, Greenleaf Goods</span></div></figcaption>
+        </figure>
+      </div>
+      <div class="slider-ctl js-only">
+        <button class="icon-btn" type="button" id="prevBtn" aria-label="Previous testimonial" data-i18n-attr="aria-label:testi.prev"><svg class="i i-arrow-l" aria-hidden="true"><use href="#i-arrow-r"/></svg></button>
+        <button class="icon-btn" type="button" id="nextBtn" aria-label="Next testimonial" data-i18n-attr="aria-label:testi.next"><svg class="i" aria-hidden="true"><use href="#i-arrow-r"/></svg></button>
+        <span class="count" id="slideCount" aria-hidden="true">01 / 03</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CONTACT ============================ -->
+<section class="section band" id="contact" aria-labelledby="contact-title">
+  <div class="wrap contact-grid">
+    <div class="contact-copy reveal">
+      <span class="tag" data-i18n="contact.eyebrow">Contact</span>
+      <h2 class="mega" id="contact-title" data-i18n-html="contact.h2">Let's build a site that <em>brings you customers.</em></h2>
+      <p class="lead" data-i18n="contact.intro">Send a few details and I will reply within one business day.</p>
+      <div class="email-big">
+        <span data-i18n="contact.email.l">Prefer email instead?</span>
+        <a href="mailto:alexisjnegron@gmail.com">alexisjnegron@gmail.com</a>
+      </div>
+    </div>
+
+    <form class="form reveal" id="contactForm" novalidate style="--d:.08s">
+      <h3 data-i18n="form.h">Send me a message</h3>
+      <div class="row two">
+        <div class="field">
+          <label for="f-name"><span data-i18n="form.name">Name</span> <span class="req" aria-hidden="true">*</span></label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name">
+          <p class="err" id="e-name" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="f-email"><span data-i18n="form.email">Email</span> <span class="req" aria-hidden="true">*</span></label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email">
+          <p class="err" id="e-email" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="row two">
+        <div class="field">
+          <label for="f-type"><span data-i18n="form.type">Project type</span> <span class="req" aria-hidden="true">*</span></label>
+          <select id="f-type" name="type" required aria-describedby="e-type">
+            <option value="" data-i18n="form.choose">Select one</option>
+            <option value="Custom website" data-i18n="svc.1.t">Custom Websites</option>
+            <option value="E-commerce" data-i18n="svc.2.t">E-commerce</option>
+            <option value="Web app" data-i18n="svc.3.t">Web Apps</option>
+            <option value="Redesign" data-i18n="svc.4.t">Redesigns</option>
+            <option value="Maintenance" data-i18n="svc.5.t">Maintenance</option>
+            <option value="Not sure" data-i18n="form.notsure">Not sure yet</option>
+          </select>
+          <p class="err" id="e-type" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="f-budget"><span data-i18n="form.budget">Budget range</span></label>
+          <select id="f-budget" name="budget">
+            <option value="" data-i18n="form.choose">Select one</option>
+            <option value="One time" data-i18n="form.b1">One time</option>
+            <option value="Monthly" data-i18n="form.b2">Monthly</option>
+            <option value="Custom" data-i18n="form.b3">Custom</option>
+            <option value="Not sure" data-i18n="form.notsure">Not sure yet</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-msg"><span data-i18n="form.msg">Tell me about your project</span> <span class="req" aria-hidden="true">*</span></label>
+        <textarea id="f-msg" name="message" required aria-describedby="e-msg"></textarea>
+        <p class="err" id="e-msg" aria-live="polite"></p>
+      </div>
+      <!-- Honeypot: bots fill this, humans never see it -->
+      <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <button class="btn btn-dark btn-lg btn-block" type="submit"><span data-i18n="form.send">Send Message</span><i class="dot" aria-hidden="true"></i></button>
+      <p class="form-note" data-i18n="form.note">I only use your details to reply to you. No spam, ever.</p>
+      <p class="form-status" id="formStatus" role="status" hidden></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================ FOOTER ============================ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <nav class="foot-col" aria-label="Footer">
+        <h2><span class="tag" data-i18n="foot.nav">Navigation</span></h2>
+        <ul>
+          <li><a href="#top" data-i18n="foot.home">Home</a></li>
+          <li><a href="#services" data-i18n="nav.services">Services</a></li>
+          <li><a href="#work" data-i18n="nav.work">Work</a></li>
+          <li><a href="#pricing" data-i18n="nav.pricing">Pricing</a></li>
+          <li><a href="#contact" data-i18n="cta.book">Book a Free Call</a></li>
+        </ul>
+      </nav>
+      <div class="foot-col">
+        <h2><span class="tag" data-i18n="foot.social">Socials</span></h2>
+        <ul>
+          <li><a href="https://www.instagram.com/ajnldevelopment" rel="noopener" target="_blank">Instagram</a></li>
+          <li><a href="https://github.com/alexis0822" rel="noopener" target="_blank">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ==========================================================================
+   SCRIPT: vanilla JS, no dependencies
+   1. Config   2. Translations   3. Language   4. Theme   5. Header/menu
+   6. Scroll spy + reveal   7. Marquee   8. Carousel   9. Accordion
+   10. Form
+   ========================================================================== */
+(function () {
+  'use strict';
+  document.documentElement.classList.add('js');
+
+  /* ---------- 1. CONFIG: edit these ---------- */
+  var CONFIG = {
+    EMAIL: 'alexisjnegron@gmail.com',
+    /* Digits only, with country code. Send Message opens this WhatsApp chat. */
+    WHATSAPP: '7872486068'
+  };
+
+  /* ---------- 2. TRANSLATIONS ----------
+     T.en is filled automatically from the English text already in the HTML
+     (so the page is readable without JS and always matches what crawlers see).
+     T.es holds the Spanish copy. Keys match the data-i18n attributes. */
+  var T = { en: {}, es: {
+    'meta.title': 'Alexis Negrón | Desarrollador web freelance para pequeños negocios',
+    'meta.desc': 'Sitios web listos para SEO, tiendas en línea y aplicaciones web para pequeños negocios. Bilingües (inglés/español), hechos a distancia y trabajas directamente con el desarrollador. Reserva una llamada gratis.',
+    'skip': 'Saltar al contenido',
+    'lang.label': 'Idioma',
+    'menu.open': 'Abrir menú', 'menu.label': 'Menú', 'menu.close': 'Cerrar menú',
+    'nav.services': 'Servicios', 'nav.work': 'Trabajo', 'nav.process': 'Proceso', 'nav.pricing': 'Precios', 'nav.about': 'Sobre mí', 'nav.faq': 'Preguntas', 'nav.contact': 'Contacto',
+    'cta.book': 'Reserva una llamada gratis',
+
+    'hero.avail': 'Disponible para nuevos proyectos · Remoto',
+    'hero.h1': 'Sitios web que convierten <span class="tagset" aria-hidden="true"><span class="tag">SEO listo</span><span class="tag">Bilingüe</span><span class="tag">Remoto</span></span> búsquedas locales <span class="thumb-i" aria-hidden="true"></span> en <em>clientes reales.</em>',
+    'hero.sub': 'Sitios listos para SEO para pequeños negocios, hechos por un desarrollador con quien trabajas directamente.',
+    'hero.sub2': 'Llamada gratis de 20 minutos. Sin presión, sin tecnicismos.',
+    'hero.about': 'Conoce más sobre mí',
+
+    'trust.label': 'Por qué confían en mí',
+    'trust.1.t': 'Listo para SEO desde el lanzamiento', 'trust.1.d': 'Visible en Google desde el primer día',
+    'trust.2.t': 'Comunicación directa', 'trust.2.d': 'Hablas con el desarrollador',
+    'trust.3.t': 'Sitios bilingües', 'trust.3.d': 'Inglés y español, incluidos',
+    'trust.4.t': 'Remoto', 'trust.4.d': 'Trabajo con clientes en cualquier lugar',
+    'trust.stack': 'Hecho con',
+
+    'services.eyebrow': 'Servicios',
+    'services.h2': 'Todo lo que necesitas para <em>verte bien</em> en línea',
+    'services.intro': 'Elige un servicio o combínalos. Cada proyecto empieza con tus metas, no con una plantilla.',
+    'svc.link': 'Empezar este proyecto',
+    'svc.1.t': 'Sitios web a la medida', 'svc.1.d': 'Un sitio diseñado para tu negocio, no una plantilla. Los clientes te encuentran, confían en ti y saben exactamente cómo contactarte.', 'svc.1.o': 'Más llamadas y consultas',
+    'svc.2.t': 'Tiendas en línea', 'svc.2.d': 'Una tienda fácil de administrar y fácil de comprar. Un pago sencillo significa menos carritos abandonados y más pedidos.', 'svc.2.o': 'Más pedidos, 24/7',
+    'svc.3.t': 'Aplicaciones web', 'svc.3.d': 'Convierte un proceso manual en una herramienta sencilla: reservas, portales de clientes, paneles. Recupera horas de tu semana.', 'svc.3.o': 'Menos trabajo repetitivo',
+    'svc.4.t': 'Rediseños', 'svc.4.d': 'Mantén tu marca, quita el desorden. Un sitio más rápido y claro que por fin aprovecha las visitas que ya recibes.', 'svc.4.o': 'Una mejor primera impresión',
+    'svc.5.t': 'Mantenimiento', 'svc.5.d': 'Actualizaciones, arreglos y soporte a mi cargo, para que tu sitio siga seguro y al día mientras diriges tu negocio.', 'svc.5.o': 'Tranquilidad',
+
+    'work.eyebrow': 'Trabajo destacado',
+    'work.h2': 'Proyectos destacados',
+    'work.intro': 'Verse bien está bien. Lo que importa es quién llamó, quién reservó y quién compró.',
+    'case.problem': 'Problema', 'case.solution': 'Solución', 'case.result': 'Resultado', 'case.tech': 'Tecnologías usadas',
+    'case.visit': 'Visitar el sitio',
+    'case.1.kind': 'Detailing móvil · Oeste de Puerto Rico', 'case.1.t': 'E.G.S.O. Auto Wash & Detailing',
+    'case.1.p': 'Un detailer móvil en el oeste necesitaba un sitio a la altura del trabajo y una forma de cotizar desde el teléfono.',
+    'case.1.s': 'Un sitio en español con servicios, ofertas, galería, reseñas y una cotización que abre WhatsApp con el vehículo, el servicio y el pueblo ya escritos.',
+    'case.1.r': 'El cliente ve el trabajo y empieza la cotización en un toque, sin un formulario largo.',
+    'case.1.v1': '1 toque', 'case.1.n1': 'para cotizar por WhatsApp', 'case.1.n2': 'sitio en español', 'case.1.chip': 'egsoauto.com',
+    'case.1.link': 'E.G.S.O. Auto Wash and Detailing, se abre en una pestaña nueva',
+    'case.2.kind': 'Entrenamiento atlético · Puerto Rico', 'case.2.t': 'Healthy Body Rehab',
+    'case.2.p': 'Etienne Avende necesitaba un sitio que explicara el entrenamiento y la recuperación 1:1, y que reservar fuera el paso siguiente.',
+    'case.2.s': 'Un sitio en inglés con seis servicios, una sección sobre él, preguntas frecuentes y un botón para reservar sesión en cada página.',
+    'case.2.r': 'El atleta ve qué incluye una sesión y la pide sin tener que buscar.',
+    'case.2.n1': 'servicios en el sitio', 'case.2.n2': 'sesiones que se reservan en línea', 'case.2.chip': 'healthybodyrehab.com',
+    'case.2.link': 'Healthy Body Rehab, se abre en una pestaña nueva',
+    'case.3.kind': 'Restaurante · San Juan', 'case.3.t': 'Patio Olivas',
+    'case.3.p': 'Un bar de tapas en San Juan necesitaba que los clientes vieran el menú, encontraran el patio y pidieran para recoger sin llamar.',
+    'case.3.s': 'Un sitio en español con la historia, el menú completo, el horario, un mapa a la 603 Av. Julio Andino y una página de pedido para recoger con ATH Móvil.',
+    'case.3.r': 'El cliente mira el menú y hace el pedido para recoger desde el teléfono.',
+    'case.3.v1': 'Menú', 'case.3.v2': 'Recoger', 'case.3.n1': 'tapas, bebidas y vinos', 'case.3.n2': 'pedido desde el patio', 'case.3.chip': 'Patio Olivas',
+    'case.3.link': 'Patio Olivas, se abre en una pestaña nueva',
+
+    'process.eyebrow': 'Proceso', 'process.h2': 'Cuatro pasos simples, <em>sin sorpresas</em>',
+    'process.intro': 'Siempre sabes qué está pasando y qué sigue.',
+    'step.1.t': 'Descubrir', 'step.1.d': 'Hablamos de tu negocio, tus clientes y tus metas en una llamada gratis. Sales con un alcance y un precio claros.',
+    'step.2.t': 'Diseñar', 'step.2.d': 'Planeo la estructura y el estilo visual. Revisas y das tu opinión antes de escribir una línea de código.',
+    'step.3.t': 'Construir', 'step.3.d': 'Construyo tu sitio bilingüe y pensado para móvil, con SEO y accesibilidad incluidos desde el inicio.',
+    'step.4.t': 'Lanzar y apoyar', 'step.4.d': 'Salimos al aire juntos. Pruebo todo, configuro analíticas y sigo cerca para tus preguntas.',
+
+    'pricing.eyebrow': 'Precios',
+    'pricing.h2': 'Precios simples. <em>El mismo sitio completo.</em>',
+    'pricing.intro': 'Ambos planes incluyen todo lo que aparece abajo. La única diferencia es el mantenimiento.',
+    'plan.1.t': 'Construcción única', 'plan.1.unit': 'pago único',
+    'plan.1.d': 'El sitio completo, entregado una vez. Ideal si prefieres encargarte tú de las actualizaciones.',
+    'plan.full': 'La construcción completa del sitio', 'plan.1.nomaint': 'Mantenimiento no incluido',
+    'plan.popular': 'Más popular', 'plan.from': 'Desde',
+    'plan.2.t': 'Plan mensual', 'plan.2.unit': '/ mes',
+    'plan.2.d': 'El sitio completo más mantenimiento continuo, para que no tengas que pensar en él.',
+    'plan.2.maint': 'Mantenimiento continuo: actualizaciones, arreglos y soporte',
+    'inc.h': 'Qué incluyen ambos planes',
+    'inc.1.t': 'Diseño y desarrollo adaptable', 'inc.1.d': 'Se ve y funciona bien en teléfono, tableta y computadora.',
+    'inc.2.t': 'Sitio bilingüe', 'inc.2.d': 'Español e inglés con selector de idioma.',
+    'inc.3.t': 'Una página por servicio o programa', 'inc.3.d': 'Páginas individuales para todo lo que ofreces.',
+    'inc.4.t': 'Páginas informativas', 'inc.4.d': 'Admisiones, Ayuda Financiera, Servicios para Veteranos y Militares, Servicios de Accesibilidad y más.',
+    'inc.5.t': 'Formulario de solicitud o contacto', 'inc.5.d': 'Con notificación por correo a tu equipo.',
+    'inc.6.t': 'Centro de documentos y recursos', 'inc.6.d': 'Un solo lugar para todos tus documentos publicados.',
+    'inc.7.t': 'Accesibilidad', 'inc.7.d': 'Contraste adecuado, texto alternativo en imágenes, navegación con teclado y soporte de zoom en móvil.',
+    'inc.8.t': 'SEO local básico', 'inc.8.d': 'Títulos, metadatos, datos estructurados básicos y guía para configurar tu Google Business Profile.',
+    'inc.9.t': 'Integraciones y contenido', 'inc.9.d': 'Enlaces a Facebook e Instagram, espacio para galería de fotos y testimonios, y migración de tu contenido y PDF existentes.',
+    'cmp.caption': 'Comparación entre la Construcción única y el Plan mensual', 'cmp.feature': 'Característica',
+    'cmp.build': 'Construcción completa del sitio (los 9 puntos de abajo)',
+    'cmp.maint': 'Mantenimiento continuo', 'cmp.maint.d': 'Actualizaciones, arreglos y soporte',
+    'cmp.yes': 'Incluido', 'cmp.no': 'No incluido',
+    'choose.h': '¿No sabes cuál elegir?',
+    'choose.1': '<strong>Elige Construcción única</strong> si te sientes cómodo haciendo pequeños cambios tú mismo, o alguien de tu equipo puede hacerlos.',
+    'choose.2': '<strong>Elige el Plan mensual</strong> si prefieres no pensar en tu sitio. Yo lo mantengo actualizado, arreglado y con soporte.',
+
+    'testi.eyebrow': 'Palabras amables', 'testi.h2': 'Lo que dicen los clientes',
+    'testi.prev': 'Testimonio anterior', 'testi.next': 'Siguiente testimonio',
+    'q.1.q': '"Alexis lo explicó todo con palabras sencillas y nuestro sitio estuvo listo más rápido de lo esperado. Recibimos la primera solicitud de cotización esa misma semana."', 'q.1.r': 'Dueña, Santos Cleaning Co.',
+    'q.2.q': '"Tener un sitio en español e inglés lo cambió todo para nuestras familias. Y siempre supe a quién llamar. Alexis contestó cada vez."', 'q.2.r': 'Director de Admisiones, Community Trade School',
+    'q.3.q': '"Dejé de preocuparme por mi sitio. Se actualiza, se arregla lo que falla y mis pedidos en línea siguen creciendo."', 'q.3.r': 'Fundadora, Greenleaf Goods',
+
+    'about.photo': 'Espacio para la foto de Alexis Negrón', 'about.photoCap': 'Tu foto aquí', 'about.skills': 'Habilidades',
+    'about.eyebrow': 'Sobre mí',
+    'about.h2': 'Hola, soy Alexis. <em>Mucho gusto.</em>',
+    'about.p1': 'Soy desarrollador web freelance y creo que un pequeño negocio merece la misma calidad en línea que uno grande. Muchos dueños me cuentan que las agencias les parecieron caras y lejanas, y que nunca supieron con quién hablaban.',
+    'about.p2': 'Por eso lo hago diferente: una sola persona, de principio a fin. Soy bilingüe, escribo en lenguaje claro y construyo sitios rápidos, fáciles de encontrar y fáciles de usar.',
+    'val.1.t': 'Hablar claro', 'val.1.d': 'Respuestas claras y precios honestos. Sin tecnicismos.',
+    'val.2.t': 'Hecho para durar', 'val.2.d': 'Código limpio y rápido que no tendrás que rehacer en dos años.',
+    'val.3.t': 'Tu éxito primero', 'val.3.d': 'Un buen sitio es el que te trae clientes.',
+    'skill.bi': 'Bilingüe EN/ES',
+
+    'faq.eyebrow': 'Preguntas frecuentes', 'faq.h2': 'Tus preguntas, respondidas',
+    'faq.1.q': '¿Cuánto tarda un sitio web?', 'faq.1.a': 'La mayoría de los sitios sale en 3 a 5 semanas, según el tamaño y la rapidez con que reunamos tu contenido. Las tiendas grandes y las aplicaciones web toman más, y te daré un calendario claro en nuestra llamada.',
+    'faq.2.q': '¿Qué incluye cada plan?', 'faq.2.a': 'Ambos planes incluyen la construcción completa descrita en la sección de precios. El Plan mensual agrega mantenimiento continuo: actualizaciones, arreglos y soporte. Esa es la única diferencia.',
+    'faq.3.q': '¿Cuántas revisiones incluye?', 'faq.3.a': 'Dos rondas completas de revisiones durante el diseño, más una ronda final de pulido durante la construcción. Después del lanzamiento, los cambios pequeños están cubiertos en el Plan mensual.',
+    'faq.4.q': '¿Y el hosting?', 'faq.4.a': 'Te recomiendo y configuro un hosting confiable. El hosting y tu dominio los cobra directamente el proveedor, a costo y sin recargo, y quedan registrados a tu nombre.',
+    'faq.5.q': '¿Soy dueño de mi sitio web?', 'faq.5.a': 'Sí. Una vez pagado el proyecto, el sitio, el diseño y el contenido son tuyos. Recibes tus archivos y tus cuentas quedan a tu nombre.',
+
+    'contact.eyebrow': 'Contacto',
+    'contact.h2': 'Construyamos un sitio que <em>te traiga clientes.</em>',
+    'contact.intro': 'Envíame unos detalles y te respondo en un día laborable.',
+    'contact.email.l': '¿Prefieres el correo?',
+    'form.h': 'Envíame un mensaje', 'form.name': 'Nombre', 'form.email': 'Correo electrónico', 'form.type': 'Tipo de proyecto',
+    'form.choose': 'Selecciona una opción', 'form.notsure': 'Aún no estoy seguro', 'form.budget': 'Rango de presupuesto',
+    'form.b1': 'Pago único', 'form.b2': 'Mensual', 'form.b3': 'A la medida',
+    'form.msg': 'Cuéntame sobre tu proyecto', 'form.send': 'Enviar mensaje',
+    'form.note': 'Solo uso tus datos para responderte. Nada de spam.',
+
+    'foot.nav': 'Navegación', 'foot.home': 'Inicio', 'foot.social': 'Redes'
+  }};
+
+  /* Messages that are not in the HTML (validation, status, dynamic labels) */
+  T.en.ui = {
+    required: 'This field is required.',
+    email: 'Please enter a valid email address.',
+    sending: 'Sending…',
+    sent: 'Thank you! Your message is on its way. I will reply within one business day.',
+    whatsapp: 'WhatsApp should open with your message ready. Just press send.',
+    fail: 'Something went wrong. Please email me directly instead.',
+    toDark: 'Switch to dark mode', toLight: 'Switch to light mode',
+    openMenu: 'Open menu', closeMenu: 'Close menu',
+    of: 'of'
+  };
+  T.es.ui = {
+    required: 'Este campo es obligatorio.',
+    email: 'Escribe un correo electrónico válido.',
+    sending: 'Enviando…',
+    sent: '¡Gracias! Tu mensaje va en camino. Te responderé en un día laborable.',
+    whatsapp: 'WhatsApp debería abrirse con tu mensaje listo. Solo presiona enviar.',
+    fail: 'Algo salió mal. Por favor escríbeme directamente por correo.',
+    toDark: 'Cambiar a modo oscuro', toLight: 'Cambiar a modo claro',
+    openMenu: 'Abrir menú', closeMenu: 'Cerrar menú',
+    of: 'de'
+  };
+
+  /* Capture the English source copy from the DOM */
+  function parseAttrs(spec) { return spec.split(';').map(function (p) { var i = p.indexOf(':'); return [p.slice(0, i), p.slice(i + 1)]; }); }
+  function clean(s) { return s.replace(/\s+/g, ' ').trim(); }
+  document.querySelectorAll('[data-i18n]').forEach(function (el) { var k = el.dataset.i18n; if (!(k in T.en)) T.en[k] = clean(el.textContent); });
+  document.querySelectorAll('[data-i18n-html]').forEach(function (el) { var k = el.dataset.i18nHtml; if (!(k in T.en)) T.en[k] = clean(el.innerHTML); });
+  document.querySelectorAll('[data-i18n-attr]').forEach(function (el) {
+    parseAttrs(el.dataset.i18nAttr).forEach(function (p) { if (!(p[1] in T.en)) T.en[p[1]] = el.getAttribute(p[0]); });
+  });
+
+  /* ---------- 3. LANGUAGE (kept in memory only) ---------- */
+  var lang = 'en';
+  var root = document.documentElement;
+  var langBtns = document.querySelectorAll('[data-lang]');
+  var form = document.getElementById('contactForm');
+  var statusEl = document.getElementById('formStatus');
+
+  function t(key) { return (T[lang] && T[lang][key]) || T.en[key] || ''; }
+  function ui(key) { return (T[lang].ui && T[lang].ui[key]) || T.en.ui[key]; }
+
+  function setLang(next) {
+    if (!T[next]) return;
+    lang = next;
+    root.lang = next;                                           /* update <html lang> */
+    document.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = t(el.dataset.i18n); });
+    document.querySelectorAll('[data-i18n-html]').forEach(function (el) { el.innerHTML = t(el.dataset.i18nHtml); });
+    document.querySelectorAll('[data-i18n-attr]').forEach(function (el) {
+      parseAttrs(el.dataset.i18nAttr).forEach(function (p) { el.setAttribute(p[0], t(p[1])); });
+    });
+    langBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === next)); });
+    var og = document.querySelector('meta[property="og:locale"]');
+    if (og) og.content = next === 'es' ? 'es_ES' : 'en_US';
+    refreshLabels();
+    updateSlideLabels();
+    form.querySelectorAll('[aria-invalid="true"]').forEach(function (f) { validateField(f); });
+    if (statusEl.dataset.key) statusEl.textContent = ui(statusEl.dataset.key);
+  }
+  langBtns.forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.lang); }); });
+
+  /* ---------- 4. THEME (kept in memory; defaults to the OS preference) ---------- */
+  var theme = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  var themeBtn = document.getElementById('themeBtn');
+  function setTheme(next) { theme = next; root.setAttribute('data-theme', next); refreshLabels(); }
+  themeBtn.addEventListener('click', function () { setTheme(theme === 'dark' ? 'light' : 'dark'); });
+
+  /* ---------- 5. HEADER + MOBILE MENU ---------- */
+  var header = document.querySelector('.header');
+  var menuBtn = document.getElementById('menuBtn');
+  var menu = document.getElementById('mobileMenu');
+
+  function refreshLabels() {
+    themeBtn.setAttribute('aria-label', theme === 'dark' ? ui('toLight') : ui('toDark'));
+    var open = menuBtn.getAttribute('aria-expanded') === 'true';
+    menuBtn.setAttribute('aria-label', open ? ui('closeMenu') : ui('openMenu'));
+  }
+  function toggleMenu(force) {
+    var open = typeof force === 'boolean' ? force : menuBtn.getAttribute('aria-expanded') !== 'true';
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menu.classList.toggle('open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+    refreshLabels();
+  }
+  menuBtn.addEventListener('click', function () { toggleMenu(); });
+  document.getElementById('menuClose').addEventListener('click', function () { toggleMenu(false); menuBtn.focus(); });
+  menu.addEventListener('click', function (e) { if (e.target.closest('a')) toggleMenu(false); });
+  /* Logo / "Home" links: always go back to the very top (a sticky header can swallow a plain #top jump) */
+  document.querySelectorAll('a[href="#top"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      toggleMenu(false);
+      window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.classList.contains('open')) { toggleMenu(false); menuBtn.focus(); } });
+  window.matchMedia('(min-width: 1360px)').addEventListener('change', function (e) { if (e.matches) toggleMenu(false); });
+  function onScroll() { header.classList.toggle('scrolled', window.scrollY > 8); }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  /* ---------- 6. SCROLL SPY + SCROLL REVEAL ---------- */
+  var navLinks = document.querySelectorAll('#nav a');
+  if ('IntersectionObserver' in window) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        navLinks.forEach(function (a) {
+          if (a.getAttribute('href') === '#' + en.target.id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('main section[id]').forEach(function (s) { spy.observe(s); });
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold: .08, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* ---------- 7. MARQUEE: duplicate the list for a seamless loop ---------- */
+  var track = document.getElementById('marqueeTrack');
+  var firstList = track.querySelector('ul');
+  var clone = firstList.cloneNode(true);
+  clone.setAttribute('aria-hidden', 'true');
+  track.appendChild(clone);
+
+  /* ---------- 8. TESTIMONIAL CAROUSEL ---------- */
+  var slides = document.querySelectorAll('#slides .slide');
+  var slideIdx = 0;
+  var countEl = document.getElementById('slideCount');
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function updateSlideLabels() {
+    slides.forEach(function (s, i) { s.setAttribute('aria-label', (i + 1) + ' ' + ui('of') + ' ' + slides.length); });
+  }
+  function showSlide(i) {
+    slideIdx = (i + slides.length) % slides.length;
+    slides.forEach(function (s, n) { s.classList.toggle('active', n === slideIdx); s.setAttribute('aria-hidden', String(n !== slideIdx)); });
+    countEl.textContent = pad(slideIdx + 1) + ' / ' + pad(slides.length);
+  }
+  document.getElementById('prevBtn').addEventListener('click', function () { showSlide(slideIdx - 1); });
+  document.getElementById('nextBtn').addEventListener('click', function () { showSlide(slideIdx + 1); });
+  document.getElementById('slider').addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') showSlide(slideIdx - 1); else if (e.key === 'ArrowRight') showSlide(slideIdx + 1);
+  });
+  showSlide(0);
+
+  /* ---------- 9. FAQ ACCORDION (one open at a time) ---------- */
+  var items = document.querySelectorAll('.faq-item');
+  items.forEach(function (item) {
+    var btn = item.querySelector('.faq-q');
+    btn.addEventListener('click', function () {
+      var willOpen = btn.getAttribute('aria-expanded') !== 'true';
+      items.forEach(function (o) { o.classList.remove('open'); o.querySelector('.faq-q').setAttribute('aria-expanded', 'false'); });
+      if (willOpen) { item.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
+    });
+  });
+
+  /* ---------- 10. CONTACT FORM + VALIDATION ---------- */
+  var errMap = { name: 'e-name', email: 'e-email', type: 'e-type', message: 'e-msg' };
+  function validateField(field) {
+    var errEl = document.getElementById(errMap[field.name]);
+    if (!errEl) return true;
+    var msg = '';
+    var val = field.value.trim();
+    if (field.required && !val) msg = ui('required');
+    else if (field.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val)) msg = ui('email');
+    errEl.textContent = msg;
+    field.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    return !msg;
+  }
+  form.querySelectorAll('input[required], select[required], textarea[required]').forEach(function (f) {
+    f.addEventListener('blur', function () { validateField(f); });
+    f.addEventListener('input', function () { if (f.getAttribute('aria-invalid') === 'true') validateField(f); });
+  });
+  function showStatus(key) { statusEl.dataset.key = key; statusEl.textContent = ui(key); statusEl.hidden = false; }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var firstBad = null;
+    form.querySelectorAll('input[required], select[required], textarea[required]').forEach(function (f) { if (!validateField(f) && !firstBad) firstBad = f; });
+    if (firstBad) { firstBad.focus(); return; }
+    if (form.elements.website.value) return;                    /* honeypot tripped: silently drop */
+
+    var data = new FormData(form);
+    function chosen(name) {
+      var el = form.elements[name];
+      if (!el || el.selectedIndex < 0) return '';
+      var opt = el.options[el.selectedIndex];
+      return opt && opt.value ? opt.text.replace(/\s+/g, ' ').trim() : '';
+    }
+    var budget = chosen('budget');
+    var lines = lang === 'es'
+      ? ['Hola Alexis, me interesa un proyecto.', '', 'Nombre: ' + data.get('name'), 'Correo: ' + data.get('email'), 'Tipo de proyecto: ' + chosen('type'), 'Presupuesto: ' + (budget || 'No indicado'), '', data.get('message')]
+      : ['Hi Alexis, I am interested in a project.', '', 'Name: ' + data.get('name'), 'Email: ' + data.get('email'), 'Project type: ' + chosen('type'), 'Budget: ' + (budget || 'Not specified'), '', data.get('message')];
+    var phone = String(CONFIG.WHATSAPP || '').replace(/\D/g, '');
+    var url = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(lines.join('\n'));
+    var popup = window.open(url, '_blank', 'noopener,noreferrer');
+    if (!popup) window.location.href = url;
+    showStatus('whatsapp');
+    form.reset();
+  });
+
+  /* ---------- INIT ---------- */
+  setTheme(theme);
+  /* ?lang=es opens the Spanish version (this is what the hreflang="es" link points to) */
+  var q = new URLSearchParams(window.location.search).get('lang');
+  setLang(q === 'es' ? 'es' : 'en');
+})();
+</script>
+</body>
+</html>
