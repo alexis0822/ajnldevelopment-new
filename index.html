@@ -8,24 +8,24 @@
 <!-- ============ SEO ============ -->
 <title data-i18n="meta.title">Alexis Negrón | Freelance Web Developer for Small Businesses</title>
 <meta name="description" content="SEO-ready websites, e-commerce and web apps for small businesses. Bilingual (English/Spanish), built remotely, and you work directly with the developer. Book a free call." data-i18n-attr="content:meta.desc">
-<link rel="canonical" href="https://www.example.com/">
+<link rel="canonical" href="https://www.ajnl.dev/">
 
 <!--
   hreflang NOTE: single-page site that switches language with JS. Crawlers read the English HTML.
   ?lang=es loads the Spanish version on page load (see INIT in the script).
   For the strongest bilingual SEO, later split into /en/ and /es/ pages and update these tags.
 -->
-<link rel="alternate" hreflang="en" href="https://www.example.com/">
-<link rel="alternate" hreflang="es" href="https://www.example.com/?lang=es">
-<link rel="alternate" hreflang="x-default" href="https://www.example.com/">
+<link rel="alternate" hreflang="en" href="https://www.ajnl.dev/">
+<link rel="alternate" hreflang="es" href="https://www.ajnl.dev/?lang=es">
+<link rel="alternate" hreflang="x-default" href="https://www.ajnl.dev/">
 
 <!-- Open Graph / Twitter -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Alexis Negrón">
 <meta property="og:title" content="Alexis Negrón | Freelance Web Developer">
 <meta property="og:description" content="Websites that turn local searches into paying customers. SEO-ready, bilingual, and built by one developer you can actually talk to.">
-<meta property="og:url" content="https://www.example.com/">
-<meta property="og:image" content="https://www.example.com/og-image.jpg">
+<meta property="og:url" content="https://www.ajnl.dev/">
+<meta property="og:image" content="https://www.ajnl.dev/og-image.jpg">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="es_ES">
 <meta name="twitter:card" content="summary_large_image">
@@ -45,10 +45,10 @@
   "@graph": [
     {
       "@type": "Person",
-      "@id": "https://www.example.com/#person",
+      "@id": "https://www.ajnl.dev/#person",
       "name": "Alexis Negrón",
       "jobTitle": "Freelance Web Developer",
-      "url": "https://www.example.com/",
+      "url": "https://www.ajnl.dev/",
       "email": "mailto:alexisjnegron@gmail.com",
       "knowsLanguage": ["en", "es"],
       "knowsAbout": ["Web development", "Search engine optimization", "E-commerce", "Web accessibility"],
@@ -59,11 +59,11 @@
     },
     {
       "@type": "ProfessionalService",
-      "@id": "https://www.example.com/#service",
+      "@id": "https://www.ajnl.dev/#service",
       "name": "Alexis Negrón, Freelance Web Developer",
-      "url": "https://www.example.com/",
+      "url": "https://www.ajnl.dev/",
       "description": "Custom websites, e-commerce, web apps, redesigns and maintenance for small businesses. Bilingual and SEO-ready.",
-      "founder": { "@id": "https://www.example.com/#person" },
+      "founder": { "@id": "https://www.ajnl.dev/#person" },
       "areaServed": "Worldwide (remote)",
       "availableLanguage": ["English", "Spanish"],
       "priceRange": "From $500 one-time or $100/month",
@@ -436,6 +436,14 @@ em { font-style: normal; color: var(--accent-big); }
 .inc-list li::before { content: counter(inc, decimal-leading-zero); font: 500 .8125rem var(--mono); color: var(--accent-text); padding-top: .3rem; }
 .inc-list strong { display: block; font-size: 1.3rem; letter-spacing: -.035em; line-height: 1.15; font-weight: 600; }
 .inc-list span { display: block; color: var(--muted); line-height: 1.35; margin-top: 3px; }
+.inc-list .only { color: var(--accent-text); font: 500 .75rem/1.3 var(--mono); text-transform: uppercase; letter-spacing: .02em; margin-top: .55rem; }
+
+/* Gaps tightened from the mobile review */
+#process { padding-bottom: var(--s7); }
+#faq { padding-top: var(--s6); padding-bottom: var(--s5); }
+#pricing { padding-top: var(--s5); padding-bottom: var(--s7); }
+#pricing .sec-head { margin-bottom: var(--s5); }
+#testimonials { padding-top: var(--s6); }
 @media (min-width: 900px) { .inc-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--s8); } .inc-list li:nth-last-child(2):nth-child(odd) { border-bottom: 1px solid var(--line); } }
 
 .choose { margin-top: var(--s5); display: grid; gap: var(--s4); padding: var(--s6); border-radius: var(--r); background: var(--paper-2); }
@@ -641,32 +649,11 @@ em { font-style: normal; color: var(--accent-big); }
 <section class="hero">
   <div class="wrap">
     <p class="avail tag reveal" data-i18n="hero.avail">Open for new projects · Remote</p>
-    <h1 id="hero-title" class="reveal" style="--d:.05s" data-i18n-html="hero.h1">Websites that turn <span class="tagset" aria-hidden="true"><span class="tag">SEO-ready</span><span class="tag">Bilingual</span><span class="tag">Remote</span></span> local searches <span class="thumb-i" aria-hidden="true"></span> into <em>paying customers.</em></h1>
+    <h1 id="hero-title" class="reveal" style="--d:.05s" data-i18n-html="hero.h1">Websites that turn local searches into <em>paying customers.</em></h1>
     <p class="hero-sub reveal" style="--d:.12s"><span data-i18n="hero.sub">SEO-ready sites for small businesses, built by one developer you work with directly.</span> <strong data-i18n="hero.sub2">Free 20-minute call. No pressure, no jargon.</strong></p>
     <div class="hero-actions reveal" style="--d:.18s">
       <a class="btn btn-primary btn-lg" href="#contact"><span data-i18n="cta.book">Book a Free Call</span><svg class="i i-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <a class="btn btn-line btn-lg" href="#about"><span data-i18n="hero.about">Learn More About Me</span><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></a>
-    </div>
-  </div>
-
-  <!-- TRUST BAR: proof points + tech stack marquee -->
-  <div class="trust" aria-label="Why clients trust me" data-i18n-attr="aria-label:trust.label">
-    <ul class="proofs">
-      <li class="proof"><span class="mono">01</span><strong data-i18n="trust.1.t">SEO-ready on launch</strong><span class="d" data-i18n="trust.1.d">Findable on Google from day one</span></li>
-      <li class="proof"><span class="mono">02</span><strong data-i18n="trust.2.t">Direct communication</strong><span class="d" data-i18n="trust.2.d">You talk to the developer</span></li>
-      <li class="proof"><span class="mono">03</span><strong data-i18n="trust.3.t">Bilingual sites</strong><span class="d" data-i18n="trust.3.d">English and Spanish, built in</span></li>
-      <li class="proof"><span class="mono">04</span><strong data-i18n="trust.4.t">Remote</strong><span class="d" data-i18n="trust.4.d">Working with clients anywhere</span></li>
-    </ul>
-    <!-- Tech "icons" are monograms to stay lightweight; swap for official SVGs if you like. Duplicated by JS for a seamless loop. -->
-    <div class="marquee">
-      <p class="label mono" data-i18n="trust.stack">Built with</p>
-      <div class="marquee-view">
-        <div class="marquee-track" id="marqueeTrack">
-          <ul>
-            <li><b aria-hidden="true">H5</b>HTML5</li><li><b aria-hidden="true">C3</b>CSS3</li><li><b aria-hidden="true">JS</b>JavaScript</li><li><b aria-hidden="true">Re</b>React</li><li><b aria-hidden="true">No</b>Node.js</li><li><b aria-hidden="true">Sh</b>Shopify</li><li><b aria-hidden="true">Wp</b>WordPress</li><li><b aria-hidden="true">St</b>Stripe</li>
-          </ul>
-        </div>
-      </div>
     </div>
   </div>
 </section>
@@ -689,9 +676,6 @@ em { font-style: normal; color: var(--accent-big); }
         <li><div><strong data-i18n="val.1.t">Plain talk</strong><span data-i18n="val.1.d">Clear answers and honest prices. No tech-speak.</span></div></li>
         <li><div><strong data-i18n="val.2.t">Built to last</strong><span data-i18n="val.2.d">Clean, fast code you will not have to rebuild in two years.</span></div></li>
         <li><div><strong data-i18n="val.3.t">Your success first</strong><span data-i18n="val.3.d">A good site is one that brings you customers.</span></div></li>
-      </ul>
-      <ul class="skills" aria-label="Skills" data-i18n-attr="aria-label:about.skills">
-        <li>HTML &amp; CSS</li><li>JavaScript</li><li>React</li><li>Node.js</li><li>SEO</li><li>WCAG</li><li>E-commerce</li><li data-i18n="skill.bi">Bilingual EN/ES</li>
       </ul>
     </div>
   </div>
@@ -775,7 +759,7 @@ em { font-style: normal; color: var(--accent-big); }
 </section>
 
 <!-- ============================ SERVICES ============================ -->
-<section class="section gridlines" id="services" aria-labelledby="services-title">
+<section class="section" id="services" aria-labelledby="services-title">
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="tag" data-i18n="services.eyebrow">Services</span>
@@ -833,7 +817,7 @@ em { font-style: normal; color: var(--accent-big); }
 </section>
 
 <!-- ============================ PROCESS ============================ -->
-<section class="section gridlines" id="process" aria-labelledby="process-title">
+<section class="section" id="process" aria-labelledby="process-title">
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="tag" data-i18n="process.eyebrow">Process</span>
@@ -921,13 +905,11 @@ em { font-style: normal; color: var(--accent-big); }
       <ul class="inc-list">
         <li><div><strong data-i18n="inc.1.t">Responsive design and development</strong><span data-i18n="inc.1.d">Looks and works right on phone, tablet, and desktop.</span></div></li>
         <li><div><strong data-i18n="inc.2.t">Bilingual site</strong><span data-i18n="inc.2.d">Spanish and English with a language selector.</span></div></li>
-        <li><div><strong data-i18n="inc.3.t">A page for each service or program</strong><span data-i18n="inc.3.d">Individual pages for everything you offer.</span></div></li>
-        <li><div><strong data-i18n="inc.4.t">Information pages</strong><span data-i18n="inc.4.d">Admissions, Financial Aid, Veterans and Military Services, Accessibility Services, and more.</span></div></li>
-        <li><div><strong data-i18n="inc.5.t">Application or contact form</strong><span data-i18n="inc.5.d">With an email notification sent to your team.</span></div></li>
-        <li><div><strong data-i18n="inc.6.t">Document and resource center</strong><span data-i18n="inc.6.d">One home for all your published documents.</span></div></li>
+        <li><div><strong data-i18n="inc.3.t">A page for each service or program</strong><span data-i18n="inc.3.d">Individual pages for everything you offer.</span><span class="only" data-i18n="inc.only">Only if asked for</span></div></li>
+        <li><div><strong data-i18n="inc.5.t">Application or contact form</strong><span data-i18n="inc.5.d">With an email notification sent to your team.</span><span class="only" data-i18n="inc.only">Only if asked for</span></div></li>
         <li><div><strong data-i18n="inc.7.t">Accessibility</strong><span data-i18n="inc.7.d">Proper contrast, image alt text, keyboard navigation, and mobile zoom support.</span></div></li>
         <li><div><strong data-i18n="inc.8.t">Basic local SEO</strong><span data-i18n="inc.8.d">Titles, metadata, basic structured data, and Google Business Profile setup guidance.</span></div></li>
-        <li><div><strong data-i18n="inc.9.t">Integrations and content</strong><span data-i18n="inc.9.d">Facebook and Instagram links, a photo gallery and testimonials space, and migration of your existing content and PDFs.</span></div></li>
+        <li><div><strong data-i18n="inc.9.t">Integrations and content</strong><span data-i18n="inc.9.d">Facebook and Instagram links, a photo gallery and testimonials space, and migration of your existing content and PDFs.</span><span class="only" data-i18n="inc.only">Only if asked for</span></div></li>
       </ul>
     </div>
 
@@ -943,7 +925,6 @@ em { font-style: normal; color: var(--accent-big); }
 <section class="section gray" id="testimonials" aria-labelledby="testi-title">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="tag" data-i18n="testi.eyebrow">Kind words</span>
       <h2 class="mega" id="testi-title" data-i18n="testi.h2">What clients say</h2>
     </div>
     <div class="reveal" id="slider" role="group" aria-roledescription="carousel" aria-label="Testimonials">
@@ -1095,7 +1076,7 @@ em { font-style: normal; color: var(--accent-big); }
     'cta.book': 'Reserva una llamada gratis',
 
     'hero.avail': 'Disponible para nuevos proyectos · Remoto',
-    'hero.h1': 'Sitios web que convierten <span class="tagset" aria-hidden="true"><span class="tag">SEO listo</span><span class="tag">Bilingüe</span><span class="tag">Remoto</span></span> búsquedas locales <span class="thumb-i" aria-hidden="true"></span> en <em>clientes reales.</em>',
+    'hero.h1': 'Sitios web que convierten búsquedas locales en <em>clientes reales.</em>',
     'hero.sub': 'Sitios listos para SEO para pequeños negocios, hechos por un desarrollador con quien trabajas directamente.',
     'hero.sub2': 'Llamada gratis de 20 minutos. Sin presión, sin tecnicismos.',
     'hero.about': 'Conoce más sobre mí',
@@ -1168,6 +1149,7 @@ em { font-style: normal; color: var(--accent-big); }
     'inc.7.t': 'Accesibilidad', 'inc.7.d': 'Contraste adecuado, texto alternativo en imágenes, navegación con teclado y soporte de zoom en móvil.',
     'inc.8.t': 'SEO local básico', 'inc.8.d': 'Títulos, metadatos, datos estructurados básicos y guía para configurar tu Google Business Profile.',
     'inc.9.t': 'Integraciones y contenido', 'inc.9.d': 'Enlaces a Facebook e Instagram, espacio para galería de fotos y testimonios, y migración de tu contenido y PDF existentes.',
+    'inc.only': 'Solo si lo pides',
     'cmp.caption': 'Comparación entre la Construcción única y el Plan mensual', 'cmp.feature': 'Característica',
     'cmp.build': 'Construcción completa del sitio (los 9 puntos de abajo)',
     'cmp.maint': 'Mantenimiento continuo', 'cmp.maint.d': 'Actualizaciones, arreglos y soporte',
@@ -1333,14 +1315,7 @@ em { font-style: normal; color: var(--accent-big); }
     document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
   }
 
-  /* ---------- 7. MARQUEE: duplicate the list for a seamless loop ---------- */
-  var track = document.getElementById('marqueeTrack');
-  var firstList = track.querySelector('ul');
-  var clone = firstList.cloneNode(true);
-  clone.setAttribute('aria-hidden', 'true');
-  track.appendChild(clone);
-
-  /* ---------- 8. TESTIMONIAL CAROUSEL ---------- */
+  /* ---------- 7. TESTIMONIAL CAROUSEL ---------- */
   var slides = document.querySelectorAll('#slides .slide');
   var slideIdx = 0;
   var countEl = document.getElementById('slideCount');
